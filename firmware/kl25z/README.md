@@ -1,6 +1,6 @@
 # FRDM-KL25Z — proyecto MCUXpresso SDK
 
-El MCU objetivo es MKL25Z128VLK4. Las fuentes usan UART1 por PTE0/PTE1 y cinco salidas TPM0 por los pines del manifiesto en `../README.md`. La API usada corresponde a los drivers MCUXpresso `fsl_uart`, `fsl_tpm`, `fsl_port`, `fsl_clock` y `fsl_wdog`.
+El MCU objetivo es MKL25Z128VLK4. Las fuentes usan UART1 por PTE0/PTE1 y cinco salidas TPM0: PTC1–PTC4 para CH0–CH3, y PTE31 para CH4. La API usada corresponde a los drivers MCUXpresso `fsl_uart`, `fsl_tpm`, `fsl_port`, `fsl_clock` y `fsl_wdog`. PTC8 no se usa: en esta MCU expone TPM0_CH6, no TPM0_CH4.
 
 ## Crear un proyecto importable en MCUXpresso IDE
 

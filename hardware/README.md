@@ -1,5 +1,9 @@
 # TUKI hardware and print manifest
 
+## Resultado físico comunicado al cierre
+
+El propietario reporta pruebas parciales de un dedo índice impreso: flexión aproximada de 125 grados al tirar del tendón, sin retorno espontáneo. El circuito cerrado experimental aumentó los atascos. No se ha validado una mano completa ni movimiento automático de cinco SG90. La revisión exacta del índice probado no está identificada. Estos datos son observaciones del propietario, no mediciones instrumentales. Consulta [`docs/PHYSICAL_PROTOTYPE_FINAL_STATUS.md`](../docs/PHYSICAL_PROTOTYPE_FINAL_STATUS.md). La carpeta de impresión conserva la selección CAD V4 R1 y no cambia por esta nota.
+
 ## Selección actual para imprimir: TUKI V4 R1
 
 La lista única de archivos para la siguiente impresión está en [`imprimir/`](../imprimir/LEEME.md), en la raíz. Contiene solo los STL seleccionados de R1, empieza con tres cupones y marca los ensayos físicos pendientes. No selecciones piezas por las listas históricas que siguen en este README. La mano/palma y los dedos previamente impresos se conservan; no se repiten.

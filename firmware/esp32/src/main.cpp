@@ -195,8 +195,10 @@ void readKl25Replies()
                            strncmp(latestKlReply, "ERR,LINK_TIMEOUT", 16u) == 0) {
                     klArmed = false;
                 } else if (strncmp(latestKlReply, "STATUS,", 7u) == 0) {
-                    if (strstr(latestKlReply, ",arm=1,") != nullptr) klArmed = true;
-                    if (strstr(latestKlReply, ",arm=0,") != nullptr) klArmed = false;
+                    bool statusArmed = false;
+                    if (tuki_parse_status_armed(latestKlReply, &statusArmed)) {
+                        klArmed = statusArmed;
+                    }
                 }
                 Serial.print("KL25Z< ");
                 Serial.write(reinterpret_cast<const uint8_t *>(klLine), klLength);

@@ -6,9 +6,9 @@ const components = [
   ["01", "Camera input", "OPT-IN STUDIO INPUT", "Implemented", "Studio requests camera permission only after the user starts tracking; preview and inference run in the browser."],
   ["02", "Vision interpretation", "FINGER-FLEXION ESTIMATE", "Implemented", "MediaPipe's 21 landmarks estimate five independent normalized flexion values. Semantic gesture recognition and human/robot calibration remain future work."],
   ["03", "Web digital twin", "CURRENT WEB SYSTEM", "Implemented", "The browser simulation uses the same HandPose for manual controls, presets, games, motion sequences, and optional camera input."],
-  ["04", "Tendon-driven hand", "PHYSICAL INTEGRATION", "Planned", "The five-finger right hand and its actuation have not yet been fully assembled or physically validated."],
-  ["05", "SG90 servomotors", "ACTUATION", "Available", "SG90 servomotors are available for the project. Final mounting and movement calibration remain open."],
-  ["06", "NXP controller", "CONTROL CONCEPT", "Planned", "An NXP controller is proposed for future hand integration. Firmware and physical control are outside this web phase."],
+  ["04", "Tendon-driven hand", "PHYSICAL PROTOTYPE", "Partial test", "The owner reports printing and assembling one index finger; a complete hand and automatic actuation have not been validated."],
+  ["05", "SG90 servomotors", "PLANNED ACTUATION", "Unvalidated", "Five SG90 channels exist in experimental firmware, but no five-servo hand operation has been demonstrated."],
+  ["06", "NXP controller", "EXPERIMENTAL FIRMWARE", "Prepared", "KL25Z application sources and a shared UART parser exist. Board compilation, flashing and physical UART/PWM tests remain pending."],
 ] as const;
 
 export default function Technology() {
@@ -38,6 +38,21 @@ export default function Technology() {
         <span className="component-num">{number}</span><div><small>{subtitle}</small><h3>{title}</h3></div>
         <span className={status === "Implemented" ? "component-status implemented" : "component-status"}>{status}</span><p>{description}</p>
       </article>)}</div>
+    </section>
+
+    <section className="project-status" id="project-status" aria-labelledby="project-status-title">
+      <div className="section-index">03 - DEVELOPMENT STATUS</div>
+      <div className="project-status-heading">
+        <div><p className="eyebrow">WHAT WORKS / WHAT REMAINS OPEN</p><h2 id="project-status-title">A clear view<br /><em>of the prototype.</em></h2></div>
+        <p>Web behavior, firmware readiness, and physical evidence are tracked separately. Simulation results do not imply movement of the printed hand.</p>
+      </div>
+      <div className="project-status-grid">
+        <article><span className="status-tag is-live">IMPLEMENTED</span><h3>Browser simulation</h3><p>Five normalized fingers, gestures, sequences, games, browser voice where supported, and the V2N + V4 R1 visual twin.</p></article>
+        <article><span className="status-tag is-live">SIMULATION INPUT</span><h3>Camera Tracking</h3><p>MediaPipe flexion estimates drive only the browser pose. Camera hardware compatibility is not claimed as physically verified here.</p></article>
+        <article><span className="status-tag">EXPERIMENTAL</span><h3>ESP32 / KL25Z firmware</h3><p>Protocol and control source are present; host parser tests are separate from board builds. UART, PWM timing, watchdog and Wi-Fi require toolchain/device verification.</p></article>
+        <article><span className="status-tag">OWNER-REPORTED TEST</span><h3>Single index prototype</h3><p>The owner reports about 125 degrees flexion when pulling a fishing line, without self-return. A closed-loop experiment increased jams. No complete five-finger actuation was demonstrated.</p></article>
+      </div>
+      <p className="project-status-footnote">Automatic finger return remains unresolved. There is no implemented PID, physical position feedback, force control, or validated full-hand operation.</p>
     </section>
 
     <section className="boundaries">

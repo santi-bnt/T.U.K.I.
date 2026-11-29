@@ -1,19 +1,30 @@
 # TUKI
 
-TUKI (Tendon-Driven Universal Kinetic Interface) is a five-finger robotic-hand project with an interactive browser simulation and a developing mechanical prototype. The active web twin combines the V2N articulated hand, the supplied V4 R1 assembly, and five nominal SG90 references. It is a visual model, not proof of physical fit, servo mounting, tendon routing, or electronics clearance. Earlier V2Y/V2N GLBs remain inactive backups; the prior procedural prototype is not used by active pages.
+**Tendon-Driven Universal Kinetic Interface** es un proyecto de ingeniería de una mano robótica derecha accionada por tendones. El repositorio reúne un gemelo digital interactivo, trabajo CAD/impresión y firmware experimental para ESP32 y NXP FRDM-KL25Z.
 
-La web muestra el ensamblaje visual V2N + V4 R1 con control independiente simulado de cinco dedos. Studio incluye seguimiento opcional de la flexión mediante la cámara del navegador; no controla servos. No se han validado el ajuste físico, los tendones ni las posiciones nominales de los SG90.
+> La simulación web está implementada. El prototipo físico solo se ha probado parcialmente: la flexión y el retorno de un dedo no equivalen a una mano completa validada. No se ha demostrado la actuación automática de cinco SG90.
 
-## Repository areas
+## Estado del proyecto
 
-- `web/` — standalone Next.js app, tests, and public website assets.
-- `hardware/` — manufacturing notes; CAD and print artifacts are maintained separately from this web release.
-- `firmware/nxp/` — future controller documentation. This website does not connect to firmware or physical hardware.
-- `docs/` — project requirements, architecture, CAD notes, digital twin, and asset provenance.
+- **Web:** Home, Studio y Technology utilizan el ensamblaje visual V2N + V4 R1. Studio ofrece cinco controles normalizados, gestos, números, Simon Says, piedra/papel/tijera, grabación/reproducción, voz del navegador y Camera Tracking como entradas de simulación.
+- **Cámara:** MediaPipe estima la flexión de cinco dedos en el navegador. Los fotogramas no se envían a TUKI. La función requiere HTTPS/localhost y permiso explícito; el funcionamiento con cámaras físicas no se declara validado en este cierre.
+- **Firmware:** existen el parser común de UART, el puente ESP32/PlatformIO y las fuentes de aplicación KL25Z para integrarse en un proyecto MCUXpresso SDK. Los cinco canales arrancan deshabilitados; no hay calibración mecánica incorporada. Ver [`firmware/README.md`](firmware/README.md).
+- **Prototipo físico:** el propietario reporta un índice impreso y ensamblado que flexionó aproximadamente 125° al tirar del hilo de pesca, pero no retornó por sí mismo. El circuito cerrado experimental aumentó atascos. No se validó una mano completa ni actuación automática mediante SG90. Detalle: [`docs/PHYSICAL_PROTOTYPE_FINAL_STATUS.md`](docs/PHYSICAL_PROTOTYPE_FINAL_STATUS.md).
+- **Límites:** no hay PID, medición de posición, control de fuerza ni comunicación entre la web y el firmware. `TUKI-MOCK` es simulación en memoria. El GLB del sitio es visual y no prueba encajes físicos.
 
-## Run locally
+## Estructura
 
-Requirements: Node.js 20.19+ or 22.12+ and npm (the test toolchain uses Vite 8).
+- `web/`: app Next.js independiente; es el Root Directory de Vercel.
+- `firmware/common/`: parser UART compartido y pruebas host.
+- `firmware/esp32/`: proyecto PlatformIO Arduino, consola serial y API local opcional protegida por token.
+- `firmware/kl25z/`: fuentes para FRDM-KL25Z y guía de integración en MCUXpresso SDK.
+- `hardware/`: inventario, CAD y artefactos de fabricación por separado.
+- `imprimir/`: selección curada de archivos V4 R1; sigue la lista de `imprimir/LEEME.md`.
+- `docs/`: especificación, arquitectura, procedencia, guía eléctrica, validación y cierre.
+
+## Ejecutar la web
+
+Requisitos: Node.js 20.19+ o 22.12+ y npm.
 
 ```powershell
 cd web
@@ -21,30 +32,40 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000`. The site works without a database, environment variables, or connected hardware. Camera permission is requested only when Camera Tracking is started in Studio; localhost is treated as a secure context.
+Abre `http://localhost:3000`. La app no requiere base de datos, variables de entorno ni hardware. Camera Tracking pide permiso solo cuando se inicia desde Studio.
 
-## Deploy to Vercel
+## Verificación web
 
-Import the repository as a Next.js project and set **Root Directory** to `web`. Use the repository's npm scripts and lockfile; no environment variables or backend services are required. Production is served over HTTPS. Browser speech recognition varies by browser and requires microphone permission. Camera Tracking requires camera permission and an internet connection to fetch the MediaPipe model and WebAssembly runtime; video frames stay in the browser, while MediaPipe documents sending usage/performance metrics to Google.
+Desde `web/`:
 
-The project owner states that V2N was developed by the project team from scratch with AI-assisted parametric CAD and directs preparation of the active GLB and previews for public release. The V2K-related enclosure meshes were replaced by new parametric geometry. The targeted review found no concrete Shapekit mesh/resource in the current GLB or previews; this is not an absolute independence certification. Review [asset licenses and provenance](docs/ASSET_LICENSES.md) and the [per-file V2N manifest](docs/V2N_MANIFIESTO_PROCEDENCIA.md). Earlier Shapekit-derived prototypes have a separate CC BY-NC 4.0 history; those historical assets are not loaded by the active website.
+```powershell
+npm run typecheck
+npm run lint
+npm test
+npm run build
+node scripts/check-tuki-model.mjs
+```
 
-## Website functionality
+## Verificación de firmware
 
-Home and Studio use the shared visual assembly `web/public/models/tuki-v2n-v4-r1.glb` through `TukiDigitalTwin`; Technology uses a still from that same model. It combines the V2N hand, V4 R1 STEP assembly and five nominal SG90 references. It is a web visual, not fabrication geometry or proof of fit. The earlier procedural `tuki-web-visual.glb` remains an inactive backup. Studio retains five normalized controls, gesture presets, number poses, Simon Says, Rock Paper Scissors, browser voice where supported, motion recording/playback, and optional MediaPipe camera tracking. Camera input updates the existing `HandPose` simulation only. The V2N rig interpolates the five preserved `CLOSE_*` clip endpoints without running an `AnimationMixer` concurrently. Details and limits: [`docs/TUKI_R1_WEB_ASSEMBLY.md`](docs/TUKI_R1_WEB_ASSEMBLY.md).
+Las pruebas host del protocolo están en `firmware/common/tests/`. Ejecuta `powershell -ExecutionPolicy Bypass -File firmware/common/tests/run-host-tests.ps1` con GCC o Clang disponible. Para compilar ESP32 se necesita PlatformIO y su plataforma Arduino; para KL25Z se necesita MCUXpresso IDE/SDK compatible y toolchain ARM. Las compilaciones de firmware y pruebas UART/placa/servo requieren herramientas ausentes o hardware y no se deben marcar como aprobadas sin ejecutarlas.
 
-To use it, open Studio, choose **Camera tracking**, then press **Start tracking** and grant camera permission. Camera choices appear after permission. The diagnostics show each raw estimate and filtered value; choose a finger to adjust its independent One Euro settings, dead zone, and normalized speed cap. Optional **Capture open/closed** samples only rescale simulation input. Use the MOCK controls to inject latency, packet loss, transport errors, or a disconnected controller, then press **Stop camera** to release the stream. Source priority is manual > gesture/voice > game > sequence > camera; selecting a Studio mode explicitly activates it again. No serial, network, ESP32, or servo connection is made.
+Consulta [`docs/VALIDATION.md`](docs/VALIDATION.md) para los pasos reproducibles y los límites de evidencia. [`docs/CONTROL_AND_FILTERS.md`](docs/CONTROL_AND_FILTERS.md) explica el filtro visual, el arbitraje de pose y el control experimental sin confundirlos.
 
-## Hardware status
+## Conexiones eléctricas
 
-The V4 R1 assembly shown on the website is a web visualization. Its nominal servo references, hand-to-wrist interface, clearances, tendon paths, printability, and physical operation have not been validated by assembling the parts. See the [hardware notes](hardware/README.md), [printing checklist](hardware/PRINTING_CHECKLIST.md), and [CAD assembly notes](docs/CAD_ASSEMBLY.md). Manufacturing CAD and print outputs are kept separate from the web model.
+El siguiente esquema corresponde al pinout indicado por el firmware y está sujeto a verificación con las placas reales. Consulta [`docs/ELECTRICAL_WIRING.md`](docs/ELECTRICAL_WIRING.md) antes de cablear; los cinco SG90 requieren una fuente externa regulada de 5 V y tierra común.
 
-## Hardware boundary
+![Diagrama de conexiones TUKI: ESP32, FRDM-KL25Z y cinco SG90](docs/images/tuki-wiring.svg)
 
-Camera Tracking, controls, and games operate only in the browser simulation. The website does not send commands to an ESP32, NXP board, or servos.
+## Vercel
 
-## Verification
+Importa `santi-bnt/T.U.K.I.` como aplicación Next.js y selecciona **Root Directory: `web`**. No hacen falta servicios ni variables de entorno. La web pública HTTPS habilita el contexto seguro necesario para solicitar cámara; el permiso sigue siendo decisión del usuario. La API HTTP local opcional del ESP32 no es accesible de forma general desde una página pública HTTPS por las reglas de contenido mixto, CORS y acceso a redes privadas.
 
-From `web/`, run `npm run typecheck`, `npm run lint`, `npm test`, and `npm run build`. Run `node scripts/check-tuki-model.mjs` for the local GLB integrity check. The supplied migration package includes an additional strict release checker; these automated checks do not replace browser QA, physical validation, or licensing review.
+## Procedencia y licencias
 
-Start with the [project specification](docs/PROJECT_SPEC.md), [architecture](docs/ARCHITECTURE.md), and [digital-twin notes](docs/DIGITAL_TWIN.md).
+Consulta [`docs/ASSET_LICENSES.md`](docs/ASSET_LICENSES.md). Se conserva el historial de prototipos que exploraron Shapekit y sus notas CC BY-NC 4.0. El modelo activo se documenta separando la declaración del propietario de la evidencia técnica disponible; no es una certificación jurídica.
+
+## Resumen para portafolio
+
+TUKI es un prototipo de ingeniería de una mano robótica accionada por tendones. Integra un gemelo digital web de cinco dedos, seguimiento de flexión de la mano mediante cámara para simulación, un protocolo UART compartido y firmware experimental para ESP32/FRDM-KL25Z. Las pruebas físicas se limitaron, según el propietario, a un dedo; el retorno automático y la actuación completa todavía no están resueltos ni validados.

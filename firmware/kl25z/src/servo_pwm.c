@@ -5,12 +5,15 @@
 #include "fsl_tpm.h"
 #include "fsl_device_registers.h"
 
-/* FRDM-KL25Z header and mux mapping: PTC1/2/3/4 ALT4, PTC8 ALT3. */
-static const uint8_t kPortCChannels[TUKI_SERVO_COUNT] = {0u, 1u, 2u, 3u, 4u};
-static const uint8_t kPortCMux[TUKI_SERVO_COUNT] = {
+/* FRDM-KL25Z mapping: PTC1..4 expose TPM0_CH0..3; PTE31 exposes CH4. */
+static PORT_Type *const kServoPorts[TUKI_SERVO_COUNT] = {
+    PORTC, PORTC, PORTC, PORTC, PORTE
+};
+static const uint8_t kServoChannels[TUKI_SERVO_COUNT] = {0u, 1u, 2u, 3u, 4u};
+static const uint8_t kServoMux[TUKI_SERVO_COUNT] = {
     kPORT_MuxAlt4, kPORT_MuxAlt4, kPORT_MuxAlt4, kPORT_MuxAlt4, kPORT_MuxAlt3
 };
-static const uint8_t kPortCPins[TUKI_SERVO_COUNT] = {1u, 2u, 3u, 4u, 8u};
+static const uint8_t kServoPins[TUKI_SERVO_COUNT] = {1u, 2u, 3u, 4u, 31u};
 
 bool servo_pwm_init(void)
 {
@@ -19,9 +22,10 @@ bool servo_pwm_init(void)
     uint8_t index;
 
     CLOCK_EnableClock(kCLOCK_PortC);
+    CLOCK_EnableClock(kCLOCK_PortE);
     for (index = 0u; index < TUKI_SERVO_COUNT; index++) {
-        PORT_SetPinMux(PORTC, kPortCPins[index], (port_mux_t)kPortCMux[index]);
-        channels[index].chnlNumber = (tpm_chnl_t)kPortCChannels[index];
+        PORT_SetPinMux(kServoPorts[index], kServoPins[index], (port_mux_t)kServoMux[index]);
+        channels[index].chnlNumber = (tpm_chnl_t)kServoChannels[index];
         channels[index].level = kTPM_HighTrue;
         channels[index].dutyCyclePercent = 0u; /* Boot with every signal low. */
     }

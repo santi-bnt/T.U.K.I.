@@ -1,5 +1,7 @@
 #include "tuki_protocol.h"
 
+#include <string.h>
+
 typedef struct {
     const char *text;
     size_t length;
@@ -176,4 +178,33 @@ const char *tuki_parse_result_name(tuki_parse_result_t result)
         case TUKI_PARSE_RANGE: return "RANGE";
         default: return "UNKNOWN_ERROR";
     }
+}
+
+bool tuki_parse_status_armed(const char *line, bool *armed)
+{
+    const char *cursor;
+
+    if (line == NULL || armed == NULL || strncmp(line, "STATUS,", 7u) != 0) {
+        return false;
+    }
+
+    cursor = line + 7;
+    while (*cursor != '\0') {
+        const char *field_start = cursor;
+        while (*cursor != '\0' && *cursor != ',') {
+            cursor++;
+        }
+
+        if (cursor - field_start == 2 && field_start[0] == 'a' &&
+            (field_start[1] == '0' || field_start[1] == '1')) {
+            *armed = field_start[1] == '1';
+            return true;
+        }
+
+        if (*cursor == ',') {
+            cursor++;
+        }
+    }
+
+    return false;
 }

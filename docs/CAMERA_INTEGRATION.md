@@ -1,22 +1,26 @@
-# Camera interaction integration
+# Camera Tracking en TUKI Studio
 
-## Direction and current status
+## Estado vigente
 
-Camera-based interaction is the intended input direction for TUKI. The current web application does not request camera permission, capture camera frames, or perform visual gesture recognition. The web digital twin is implemented as an independent browser simulation controlled through the existing Studio controls and supported browser voice recognition.
+Camera Tracking está implementado como una entrada opcional para la simulación del navegador. No mueve servos ni envía vídeo a un servidor TUKI. El usuario inicia la captura de forma explícita; entonces el navegador solicita permiso y entrega fotogramas al worker local de MediaPipe Hand Landmarker.
 
-## Intended stages
+MediaPipe estima 21 landmarks. `web/src/lib/hand-tracking.ts` interpreta flexión aproximada para cinco dedos, aplica calibración abierta/cerrada por dedo, filtros One Euro, zona muerta y límite de velocidad. El resultado se entrega al único propietario de pose, `HandMotionController`, que arbitra las fuentes y actualiza `HandPose`. La cámara no ejecuta una clasificación semántica de gestos ni calibra el mecanismo físico.
 
-1. **Camera input:** browser-based image capture, after a future implementation explicitly requests user permission.
-2. **Vision interpretation:** detect an agreed set of gestures and map them to normalized `HandPose` values.
-3. **Web digital twin:** apply those values through the existing shared motion state and renderer. The simulator already works independently of a camera.
-4. **Future robotic hand integration:** physical execution would require validated mechanical limits, servo calibration, controller firmware, and a separate approved integration phase.
+## Privacidad, permisos y compatibilidad
 
-## Requirements before camera implementation
+- La aplicación no sube fotogramas, imágenes ni vídeo a sus propios servicios. El modelo de MediaPipe y el runtime WASM se descargan de Google/jsDelivr al iniciar la función; MediaPipe declara recopilar métricas de uso y rendimiento.
+- `getUserMedia` necesita HTTPS o `localhost`, permiso del usuario y un dispositivo disponible. Al detener la función, salir de Studio o cambiar el modo, se liberan las pistas multimedia y el landmarker.
+- La lista de cámaras depende del navegador y normalmente se completa después de conceder permiso. Safari, Chromium y dispositivos móviles pueden tener políticas distintas de selección y orientación.
+- La detección con webcam o teléfono real no se ha validado como prueba física reproducible en este cierre. Las pruebas automatizadas usan landmarks sintéticos y verifican estados, filtros y control; no sustituyen esa prueba.
 
-- Define supported browsers, camera permission behavior, and a clear no-camera fallback.
-- Choose and document the vision/runtime approach before adding capture or recognition dependencies.
-- Keep raw camera frames local to the browser unless a separately reviewed product requirement changes that boundary.
-- Map recognized gestures to the existing normalized `HandPose` API; do not add a competing motion state.
-- Clearly label recognition confidence and unsupported conditions; never imply physical motion from simulated recognition.
+## Diagnóstico y calibración virtual
 
-Camera interaction remains planned. The Studio must continue to work without camera permission or camera hardware.
+El panel separa valores detectados, calibrados, filtrados y aceptados por el controlador. También presenta pérdida/recuperación, FPS aproximados, latencia estimada y eventos del adaptador `TUKI-MOCK`. Los JSON exportados por acción explícita contienen landmarks y valores numéricos etiquetados; no contienen imágenes ni vídeo.
+
+La calibración abierta/cerrada remapea únicamente el intervalo visual de cada dedo. Si un dedo no muestra rango suficiente, se indica y se conserva su estimación sin calibrar. No representa grados SG90, tensión de tendón ni límites mecánicos.
+
+## Límites
+
+La interpretación es una heurística de flexión, no un clasificador de gestos. Oclusión, orientación, encuadre, iluminación y anatomía afectan el resultado. Los filtros suavizan la simulación; no hay PID, sensor de posición, control de fuerza ni lazo físico de retroalimentación. El adaptador MOCK es enteramente en memoria y no abre UART, HTTP, Wi-Fi ni una conexión a una placa.
+
+Para el flujo de datos completo, prioridades y pruebas, consulta [`ARCHITECTURE.md`](ARCHITECTURE.md), [`DIGITAL_TWIN.md`](DIGITAL_TWIN.md) y [`CAMERA_TRACKING_DIAGNOSIS.md`](CAMERA_TRACKING_DIAGNOSIS.md).
