@@ -2,7 +2,7 @@
 
 **Fecha de revisión:** 2026-11-29
 **Base Git revisada:** `c12c888c3c964c5f2ffcf0845d8a593d810fede8` (rama remota `main` al iniciar este trabajo).
-**Referencia de los cambios de cierre:** rama `codex/project-closure-2026-11-29`; SHA de integración se registrará en el informe final después de crear el commit/PR.
+**Referencia de los cambios de cierre:** commit de revisión `8eb25ce` en `codex/project-closure-2026-11-29`; el commit documental que registra esta referencia completa el cierre.
 **Estado:** cierre de software y documentación verificado en el worktree; el prototipo físico no se declara terminado. Los resultados exactos constan en `VALIDATION.md`.
 
 ## 1. Objetivo original
