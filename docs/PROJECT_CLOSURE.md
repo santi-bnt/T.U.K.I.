@@ -2,7 +2,7 @@
 
 **Fecha de revisión:** 2026-11-29
 **Base Git revisada:** `c12c888c3c964c5f2ffcf0845d8a593d810fede8` (rama remota `main` al iniciar este trabajo).
-**Referencia de los cambios de cierre:** revisión base `8eb25ce` y registro documental `aa9eb93` en `codex/project-closure-2026-11-29`. La integración web de arquitectura y diagnóstico se referencia en el changelog y en `VALIDATION.md`.
+**Referencia de los cambios de cierre:** revisión base `8eb25ce`, registro documental `aa9eb93` e integración web `8326430`, todos en `codex/project-closure-2026-11-29`.
 **Estado:** cierre de software y documentación verificado en el worktree; el prototipo físico no se declara terminado. Los resultados exactos constan en `VALIDATION.md`.
 
 ## 1. Objetivo original
