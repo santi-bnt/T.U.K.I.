@@ -2,7 +2,7 @@
 
 **Fecha de revisión:** 2026-11-29
 **Base Git revisada:** `c12c888c3c964c5f2ffcf0845d8a593d810fede8` (rama remota `main` al iniciar este trabajo).
-**Referencia de los cambios de cierre:** commit de revisión `8eb25ce` en `codex/project-closure-2026-11-29`; el commit documental que registra esta referencia completa el cierre.
+**Referencia de los cambios de cierre:** revisión base `8eb25ce` y registro documental `aa9eb93` en `codex/project-closure-2026-11-29`. La integración web de arquitectura y diagnóstico se referencia en el changelog y en `VALIDATION.md`.
 **Estado:** cierre de software y documentación verificado en el worktree; el prototipo físico no se declara terminado. Los resultados exactos constan en `VALIDATION.md`.
 
 ## 1. Objetivo original
@@ -14,12 +14,13 @@ Explorar una mano derecha robótica accionada por tendones, con cinco dedos y un
 - Web Next.js independiente en `web/`, desplegable en Vercel con Root Directory `web`.
 - Gemelo digital activo `web/public/models/tuki-v2n-v4-r1.glb`, compartido por Home y Studio. Technology presenta un still derivado del mismo ensamblaje. Conserva 14 articulaciones V2N, cinco clips `CLOSE_*` y API normalizada `HandPose`.
 - Camera Tracking con MediaPipe en navegador, worker, calibración virtual, filtros One Euro/deadband/velocidad, arbitraje central de fuentes y adaptador `TUKI-MOCK` en memoria.
+- Technology presenta un diagrama UART/PWM interactivo y coherente con el pinout documentado, su tabla seleccionable, el flujo de validación/seguridad de firmware y el estado real del proyecto. Studio ofrece una pestaña Signal Lab para ejecutar escenarios sintéticos por el mismo `HandPoseProcessor` de cámara; sus valores son simulación y no se envían al controlador.
 - Parser UART común, puente de consola/API local en ESP32 y módulos de control/PWM/seguridad para FRDM-KL25Z.
 - CAD y archivos de impresión separados del asset visual web. `imprimir/` es una selección de V4 R1, no evidencia de impresión o montaje exitosos.
 
 ## 3. Funcionalidades web
 
-La web implementa cinco controles independientes, gestos y poses numéricas, grabación/reproducción local, Simon Says, piedra/papel/tijera, comandos por reconocimiento de voz cuando el navegador los soporta, Camera Tracking opcional y modos Exterior/Interior/Exploded. Todos son funciones de simulación. No hay conexión del navegador a ESP32/NXP ni control físico.
+La web implementa cinco controles independientes, gestos y poses numéricas, grabación/reproducción local, Simon Says, piedra/papel/tijera, comandos por reconocimiento de voz cuando el navegador los soporta, Camera Tracking opcional, Signal Lab sintético y modos Exterior/Interior/Exploded. Technology permite inspeccionar las conexiones del firmware y descargar el SVG del diagrama. Todos los controles web son funciones de simulación; no hay conexión del navegador a ESP32/NXP ni control físico.
 
 ## 4. Firmware
 
@@ -33,7 +34,7 @@ El propietario reporta un índice impreso/ensamblado que flexionó aproximadamen
 
 ## 6. Resultados comprobables
 
-TypeScript, ESLint, 37 pruebas web, build de producción y el verificador GLB pasaron. Playwright cargó Home, Studio y Technology en el servidor local de producción; el canvas descargó el GLB activo, el panel de estado apareció y Camera Tracking mantuvo permiso explícito. No se concedió cámara física. La prueba C host no pudo ejecutarse por ausencia de GCC/Clang; tampoco hay toolchains/SDK de destino. La documentación de V2N + V4 R1 distingue asset visual, declaración del propietario, evidencia técnica y reserva jurídica. El esquema se cotejó con código vigente y referencias NXP, pero no se midió eléctricamente.
+TypeScript, ESLint, 45 pruebas web, build de producción y el verificador GLB pasaron en la validación final de la web. Playwright cargó Home, Studio y Technology en un servidor local de producción, revisó los anchos 320, 390, 768, 1024 y 1440 px, verificó el canvas/GLB, los controles, los juegos, el laboratorio sintético y la selección del pinout. No se concedió cámara física. La prueba C host no pudo ejecutarse por ausencia de GCC/Clang; tampoco hay toolchains/SDK de destino. La documentación de V2N + V4 R1 distingue asset visual, declaración del propietario, evidencia técnica y reserva jurídica. El esquema se cotejó con código vigente y referencias NXP, pero no se midió eléctricamente. No se verificó un nuevo despliegue Vercel en este cierre.
 
 ## 7. Límites reconocidos
 

@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { ArchitectureDiagram } from "@/components/architecture-diagram";
+import { ElectricalArchitecture } from "@/components/electrical-architecture";
+import { FirmwareControlFlow } from "@/components/firmware-control-flow";
+import { SignalProcessingOverview } from "@/components/signal-processing-overview";
 
 const components = [
   ["01", "Camera input", "OPT-IN STUDIO INPUT", "Implemented", "Studio requests camera permission only after the user starts tracking; preview and inference run in the browser."],
@@ -30,6 +33,10 @@ export default function Technology() {
       </div>
       <ArchitectureDiagram />
     </section>
+
+    <ElectricalArchitecture />
+    <FirmwareControlFlow />
+    <SignalProcessingOverview />
 
     <section className="tech-components">
       <div className="section-index">02 — WHAT&apos;S KNOWN</div>

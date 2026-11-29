@@ -7,6 +7,7 @@
 ## Estado del proyecto
 
 - **Web:** Home, Studio y Technology utilizan el ensamblaje visual V2N + V4 R1. Studio ofrece cinco controles normalizados, gestos, números, Simon Says, piedra/papel/tijera, grabación/reproducción, voz del navegador y Camera Tracking como entradas de simulación.
+- **Exploración técnica:** Technology contiene un diagrama eléctrico interactivo, tabla de pines, flujo explicativo de firmware y estado de proyecto. Studio incluye Signal Lab para probar el mismo `HandPoseProcessor` con patrones sintéticos y parámetros ajustables; ninguna de estas vistas transmite comandos físicos.
 - **Cámara:** MediaPipe estima la flexión de cinco dedos en el navegador. Los fotogramas no se envían a TUKI. La función requiere HTTPS/localhost y permiso explícito; el funcionamiento con cámaras físicas no se declara validado en este cierre.
 - **Firmware:** existen el parser común de UART, el puente ESP32/PlatformIO y las fuentes de aplicación KL25Z para integrarse en un proyecto MCUXpresso SDK. Los cinco canales arrancan deshabilitados; no hay calibración mecánica incorporada. Ver [`firmware/README.md`](firmware/README.md).
 - **Prototipo físico:** el propietario reporta un índice impreso y ensamblado que flexionó aproximadamente 125° al tirar del hilo de pesca, pero no retornó por sí mismo. El circuito cerrado experimental aumentó atascos. No se validó una mano completa ni actuación automática mediante SG90. Detalle: [`docs/PHYSICAL_PROTOTYPE_FINAL_STATUS.md`](docs/PHYSICAL_PROTOTYPE_FINAL_STATUS.md).
