@@ -6,7 +6,7 @@
 - Corrected KL25Z servo 4 routing from the invalid PTC8/TPM0_CH4 pairing to PTE31/TPM0_CH4/J2-13 after checking the NXP FRDM-KL25Z schematic and Quick Reference Card. Added a wiring diagram and connection/safety guide.
 - Corrected the ESP32 bridge's interpretation of the KL25Z STATUS arm field (`a0`/`a1`) and added host regression cases.
 - Added public-facing Project Status content and closure, physical-prototype, electrical-wiring, and validation records. No fabrication geometry or print files changed.
-- Build, test, and dependency-audit outcomes will be recorded after running the checks on this closure branch. Firmware target builds and physical tests remain unverified unless explicitly reported otherwise.
+- Final web checks run on 2026-12-01: typecheck, ESLint, 46 Vitest tests, production build, and GLB validation passed. The pin-map regression test reads the KL25Z PWM source and checks the documented fifth channel. Firmware target builds and physical tests remain unverified.
 
 ## Unreleased — interactive technical architecture and signal lab (2026-11-29)
 

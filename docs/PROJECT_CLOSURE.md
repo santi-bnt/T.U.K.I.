@@ -2,7 +2,7 @@
 
 **Fecha de revisión:** 2026-11-29
 **Base Git revisada:** `c12c888c3c964c5f2ffcf0845d8a593d810fede8` (rama remota `main` al iniciar este trabajo).
-**Referencia de los cambios de cierre:** revisión base `8eb25ce`, registro documental `aa9eb93` e integración web `8326430`, todos en `codex/project-closure-2026-11-29`.
+**Referencia de los cambios de cierre:** revisión base `c4fc00b7`, registro documental `ed1d23f1` e integración web `414ded7d`, todos en `codex/project-closure-2026-11-29`.
 **Estado:** cierre de software y documentación verificado en el worktree; el prototipo físico no se declara terminado. Los resultados exactos constan en `VALIDATION.md`.
 
 ## 1. Objetivo original
@@ -34,7 +34,7 @@ El propietario reporta un índice impreso/ensamblado que flexionó aproximadamen
 
 ## 6. Resultados comprobables
 
-TypeScript, ESLint, 45 pruebas web, build de producción y el verificador GLB pasaron en la validación final de la web. Playwright cargó Home, Studio y Technology en un servidor local de producción, revisó los anchos 320, 390, 768, 1024 y 1440 px, verificó el canvas/GLB, los controles, los juegos, el laboratorio sintético y la selección del pinout. No se concedió cámara física. La prueba C host no pudo ejecutarse por ausencia de GCC/Clang; tampoco hay toolchains/SDK de destino. La documentación de V2N + V4 R1 distingue asset visual, declaración del propietario, evidencia técnica y reserva jurídica. El esquema se cotejó con código vigente y referencias NXP, pero no se midió eléctricamente. No se verificó un nuevo despliegue Vercel en este cierre.
+TypeScript, ESLint, 46 pruebas web, build de producción y el verificador GLB pasaron el 2026-12-01. Playwright cargó Home, Studio y Technology en un servidor local de producción; la validación registrada previamente revisó 320, 390, 768, 1024 y 1440 px, canvas/GLB, controles, juegos, laboratorio sintético y selección de pinout. En esta actualización se volvió a comprobar Technology con la selección Pinky a 390 px: el mapa muestra PTE31/TPM0_CH4/J2-13, no hay overflow horizontal de página ni errores de consola. No se concedió cámara física. La prueba C host no pudo ejecutarse por ausencia de GCC/Clang; tampoco hay toolchains/SDK de destino. La documentación de V2N + V4 R1 distingue asset visual, declaración del propietario, evidencia técnica y reserva jurídica. El esquema se cotejó con código y referencias NXP, pero no se midió eléctricamente. El despliegue Vercel de esta rama aún no está verificado.
 
 ## 7. Límites reconocidos
 
