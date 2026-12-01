@@ -30,7 +30,7 @@ export default function Home() {
     <MovementIntro />
 
     <section className="reveal-section">
-      <div className="reveal-top"><span>02 â€” A CLOSER LOOK</span><span>FIVE DIGITS. ONE IDEA.</span></div>
+      <div className="reveal-top"><span>02 — A CLOSER LOOK</span><span>FIVE DIGITS. ONE IDEA.</span></div>
       <div className="reveal-content">
         <div className="technical-hand"><TukiDigitalTwin variant="technical" /></div>
         <div className="reveal-copy">
@@ -59,7 +59,7 @@ export default function Home() {
       <p className="eyebrow"><i /> THE NEXT MOVEMENT STARTS HERE</p>
       <h2>Explore what<br /><em>TUKI can do.</em></h2>
       <Link className="button button-light" href="/studio">Launch TUKI Studio <ArrowUpRight size={15} /></Link>
-      <small>AN INTERACTIVE SIMULATION Â· NO HARDWARE REQUIRED</small>
+      <small>AN INTERACTIVE SIMULATION · NO HARDWARE REQUIRED</small>
     </section>
   </>;
 }

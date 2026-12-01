@@ -68,7 +68,7 @@ export function ArchitectureDiagram() {
     gsap.registerPlugin(ScrollTrigger);
     const context = gsap.context(() => {
       const items = gsap.utils.toArray<HTMLElement>("[data-flow-step]");
-      gsap.fromTo(items, { y: 14, autoAlpha: 0 }, {
+      gsap.fromTo(items, { y: 14, immediateRender: false }, {
         y: 0,
         autoAlpha: 1,
         duration: 0.5,
@@ -76,7 +76,7 @@ export function ArchitectureDiagram() {
         ease: "power2.out",
         scrollTrigger: { trigger: rootRef.current, start: "top 82%", once: true },
       });
-      gsap.fromTo("[data-flow-detail]", { y: 10, autoAlpha: 0 }, {
+      gsap.fromTo("[data-flow-detail]", { y: 10, immediateRender: false }, {
         y: 0,
         autoAlpha: 1,
         duration: 0.45,

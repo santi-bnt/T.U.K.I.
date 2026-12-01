@@ -33,6 +33,14 @@ Camera capture and MediaPipe inference have not been validated with a physical w
 
 The active web twin shows the V2N hand with the supplied V4 R1 visual assembly. Manufacturing files are separate from the website; the web GLB is not a source for fabrication. Physical fit between the hand, wrist, enclosure, nominal servo models, tendon paths, and electronics is not established by the visual scene. Follow the hardware notes for manufacturing records and their validation status.
 
+## Physical prototype and firmware status (closure review 2026-11-29)
+
+The owner reports that one printed and assembled index finger flexed by approximately 125 degrees when its fishing-line tendon was pulled, but did not return to extension by itself. An experimental closed-loop routing increased jams and did not solve return. An earlier printed PLA pin reportedly performed better than a later reinforced version; the reinforced finger parts were not physically validated. These are owner-reported observations, not instrumented measurements. The exact tested revision and part identifiers are not established by the available records.
+
+There is no evidence of a complete, physically validated five-finger hand or automatic SG90 actuation. Tendon return, friction, servo calibration, printed-pin durability and the physical interfaces remain unresolved. Do not treat the viewer's door animation or normalized pose as proof of mechanical function.
+
+Experimental firmware source exists at `firmware/common/`, `firmware/esp32/`, and `firmware/kl25z/`. The shared parser has host-test coverage. The five KL25Z PWM channels start disabled. ESP32 PlatformIO compilation, KL25Z MCUXpresso build, board programming, UART link, electrical PWM timing, watchdog behavior under fault, Wi-Fi API operation, and SG90 motion have not been verified on hardware in this environment. See `firmware/README.md`, `docs/ELECTRICAL_WIRING.md`, and `docs/VALIDATION.md`.
+
 ## Repository boundaries
 
 - `web/`: website source, tests, and public deployment assets.

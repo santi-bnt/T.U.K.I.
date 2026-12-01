@@ -35,3 +35,13 @@ The Exterior, Interior, and Exploded controls change only the displayed assembly
 The active GLB and its immediate inputs are documented in `docs/TUKI_R1_WEB_ASSEMBLY.md`; the targeted asset review and historical attribution are in `docs/ASSET_LICENSES.md`. No external resource URI or identifiable third-party mesh dependency was found in the assembled GLB and reviewed generation record. That finding is not a legal certification or proof of physical fit. Manufacturing assets are outside this website deployment.
 
 Run `node scripts/check-tuki-model.mjs` from `web/` to check embedded resources, V4 R1 scene nodes, scale, all 14 finger joints, five clips, and SG90 groups. Run the four npm checks from `web/`. These checks do not replace browser QA, physical validation, or licensing review.
+
+## Experimental physical-control firmware
+
+The source path is `firmware/esp32/` (Arduino/PlatformIO bridge), `firmware/kl25z/` (FRDM-KL25Z application modules), and `firmware/common/` (ASCII command parser and protocol tests). The web app does not call this firmware. `TUKI-MOCK` is not a packet format sent over UART.
+
+The ESP32 UART2 bridge uses GPIO17 TX and GPIO16 RX. The KL25Z UART1 link uses PTE0 TX and PTE1 RX, crossed at 115200 8N1. TPM0 outputs are PTC1–PTC4 for CH0–CH3 and PTE31 for CH4. This fifth-pin assignment was corrected after checking NXP's FRDM-KL25Z schematic: PTC8 carries TPM0_CH6, not CH4. See `docs/ELECTRICAL_WIRING.md`.
+
+The KL25Z starts disarmed, with every PWM compare set to zero and all five logical servo channels disabled in the checked-in configuration. `STOP` cancels pending target changes while retaining current PWM when armed. `DISARM` and an armed-link timeout drive PWM low but do not disconnect external servo power. `ARM` can emit the nominal neutral pulse for any channel deliberately enabled in local source; it is not safe to enable a channel until its individual pulse limits are physically calibrated and reviewed. The firmware contains stepped pulse interpolation, not PID, position feedback, force control, or closed-loop tendon control. The watchdog is a reset fallback, not an emergency power disconnect.
+
+Host parser tests do not verify SDK compilation, the TPM clock/pin mux on a board, UART electrical levels, watchdog timing, Wi-Fi operation, servo power integrity, or mechanical safety. Current test availability and exact results are recorded in `docs/VALIDATION.md`; physical observations are in `docs/PHYSICAL_PROTOTYPE_FINAL_STATUS.md`.

@@ -1,10 +1,10 @@
 # Firmware TUKI: ESP32 Dev + FRDM-KL25Z
 
-Esta implementación crea dos proyectos: el ESP32 clásico sirve como puente de conectividad y consola; la FRDM-KL25Z interpreta el protocolo y controla cinco SG90 por PWM hardware TPM0. No desarrolla firmware para la pulsera EMG. Las credenciales Wi-Fi reales quedan en un archivo local ignorado por Git.
+La implementación de firmware se divide en un parser ASCII compartido, un puente ESP32 clásico y fuentes de aplicación para FRDM-KL25Z. El ESP32 ofrece consola USB y una API HTTP de LAN opcional; la KL25Z recibe comandos y contiene el control PWM TPM0 de cinco canales. No existe enlace entre este firmware y la simulación web. Las credenciales Wi-Fi reales quedan en un archivo local ignorado por Git.
 
 ## Estado de validación
 
-El código y las instrucciones están preparados, pero en este entorno no hay ESP32, FRDM-KL25Z, SDK MCUXpresso instalado, PlatformIO ni toolchain ARM disponibles. Por eso no se afirma que los proyectos se hayan compilado, cargado o probado físicamente. Las Fases A–D siguen pendientes. El test automatizado del parser está en `common/tests/test_tuki_protocol.c`; ejecútalo con `powershell -ExecutionPolicy Bypass -File common/tests/run-host-tests.ps1` cuando `gcc` o `clang` esté instalado.
+Las fuentes están presentes, pero este entorno no dispone de placas, SDK MCUXpresso, PlatformIO ni toolchain ARM. Por ello no se afirma que los firmwares se hayan compilado, cargado o probado en hardware. Las fases de enlace UART, un servo, cinco servos y Wi-Fi siguen pendientes. El test automatizado host del parser y el lector del campo armado de STATUS está en `common/tests/test_tuki_protocol.c`; ejecútalo con `powershell -ExecutionPolicy Bypass -File common/tests/run-host-tests.ps1` cuando `gcc` o `clang` esté instalado.
 
 ## Seguridad y alimentación
 
@@ -27,10 +27,10 @@ El código y las instrucciones están preparados, pero en este entorno no hay ES
 | Índice PWM | — | PTC2 / TPM0_CH1 / J10-10 | Señal servo 1 |
 | Medio PWM | — | PTC3 / TPM0_CH2 / J1-5 | Señal servo 2 |
 | Anular PWM | — | PTC4 / TPM0_CH3 / J1-7 | Señal servo 3 |
-| Meñique PWM | — | PTC8 / TPM0_CH4 / J1-14 | Señal servo 4 |
+| Meñique PWM | — | PTE31 / TPM0_CH4 / J2-13 | Señal servo 4 |
 | 5 V servo | — | No conectar a 5V USB de la placa | Fuente regulada externa 5 V |
 
-UART está configurado a 115200 baudios, 8N1. Los pines PTE0/PTE1 usan ALT3 para UART1. Las cinco salidas TPM0 usan PTC1–PTC4 ALT4 y PTC8 ALT3; el pinout del Quick Reference Card confirma las posiciones de los conectores. No se usa PTC1/PTC2 para I2C1 en este firmware.
+UART está configurado a 115200 baudios, 8N1. Los pines PTE0/PTE1 usan ALT3 para UART1. PWM usa PTC1–PTC4 ALT4 para TPM0_CH0–CH3 y PTE31 ALT3 para TPM0_CH4. La asignación previa de PTC8 era incorrecta: en el MKL25Z128 de la FRDM-KL25Z, PTC8 expone TPM0_CH6, no CH4. La tabla se contrastó con el esquema y Quick Reference Card de NXP. No se usa PTC1/PTC2 para I2C1 en este firmware.
 
 ## Orden de puesta en marcha
 

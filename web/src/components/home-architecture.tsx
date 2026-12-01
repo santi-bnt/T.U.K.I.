@@ -2,9 +2,9 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
 const CONCEPT_STAGES = [
-  ["01 / INTENDED DIRECTION", "Camera-led interaction"],
+  ["01 / BROWSER INPUT", "Camera flexion tracking"],
   ["02 / WORKS TODAY", "Interactive web twin"],
-  ["03 / FUTURE STEP", "Physical hand integration"],
+  ["03 / PHYSICAL PROTOTYPE", "Single index test reported"],
 ] as const;
 
 export function HomeArchitecture() {
@@ -14,7 +14,7 @@ export function HomeArchitecture() {
       <div className="arch-copy">
         <p className="eyebrow">A CAMERA-LED INTERACTION CONCEPT</p>
         <h2>Human intent.<br /><em>Machine motion.</em></h2>
-        <p className="body-large">Camera-based gestures are TUKI’s intended interaction direction. Today, the articulated twin runs as an independent browser simulation.</p>
+        <p className="body-large">Camera Tracking estimates finger flexion for the browser simulation. It does not classify semantic gestures or control the physical hand.</p>
         <Link className="text-link" href="/technology">See how interaction works <ArrowUpRight size={15} /></Link>
       </div>
       <div className="concept-stages" aria-label="TUKI interaction status">

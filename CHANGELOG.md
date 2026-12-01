@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased - technical closure review (2026-11-29)
+
+- Reconciled the current project description with the active V2N + V4 R1 web assembly, browser-only Camera Tracking, experimental firmware, and owner-reported single-index physical results. Preserved unresolved return behavior and incomplete full-hand/servo validation as limitations.
+- Corrected KL25Z servo 4 routing from the invalid PTC8/TPM0_CH4 pairing to PTE31/TPM0_CH4/J2-13 after checking the NXP FRDM-KL25Z schematic and Quick Reference Card. Added a wiring diagram and connection/safety guide.
+- Corrected the ESP32 bridge's interpretation of the KL25Z STATUS arm field (`a0`/`a1`) and added host regression cases.
+- Added public-facing Project Status content and closure, physical-prototype, electrical-wiring, and validation records. No fabrication geometry or print files changed.
+- Final web checks run on 2026-12-01: typecheck, ESLint, 46 Vitest tests, production build, and GLB validation passed. The pin-map regression test reads the KL25Z PWM source and checks the documented fifth channel. Firmware target builds and physical tests remain unverified.
+
+## Unreleased — interactive technical architecture and signal lab (2026-11-29)
+
+- Added a selectable, responsive electrical diagram and pin table to Technology, plus a downloadable SVG copy. The diagram follows the current UART and five TPM0 assignments, including PTE31 for TPM0_CH4; tests guard those mappings and the separate servo supply/common-ground guidance.
+- Added the firmware command path and safety states to Technology as explanatory, non-transmitting content. The website exposes no physical command console.
+- Added a Signal Lab tab to Studio. Step, gradual, deterministic-noise, and sudden inputs use the same `HandPoseProcessor` as Camera Tracking; adjustable One Euro, dead-zone, and speed-cap settings update the plotted output locally without a camera or hardware.
+- Fixed a Simon Says interaction bug found during browser validation: a correct intermediate answer no longer disables the remaining answers in the round.
+- Kept the Technology architecture flow visible before its entrance animation runs; the diagram still moves into place without starting fully transparent.
+- Added automated tests for synthetic scenarios and electrical connection references. Browser QA covered route loading, finger controls, gesture selection, signal adjustments, the wiring selection, and game interactions at responsive widths; no physical camera or firmware was exercised.
+
 ## Unreleased — Camera Tracking diagnostics for fist closure
 
 - Added separate detected, per-finger calibrated, filtered, and controller pose readouts, plus thumb joint angles, palm opposition, and segment lengths.
@@ -120,39 +137,39 @@ TUKI V2N es un prototipo mecánico CAD con visualización 3D interactiva y contr
 - Removed unused hero-only styles and entrance animations; retained the movement story's own accessible scroll reveal.
 - Verified the Home opening at desktop and mobile viewport sizes.
 
-## 0.3.2 â€” Feature grid and Rock Paper Scissors
+## 0.3.2 — Feature grid and Rock Paper Scissors
 
-- Expanded Homeâ€™s â€œBuilt for curiosityâ€ grid from six to seven capabilities and balanced it as a centered 4+3 desktop layout with responsive two-column layouts.
+- Expanded Home’s “Built for curiosity” grid from six to seven capabilities and balanced it as a centered 4+3 desktop layout with responsive two-column layouts.
 - Replaced abstract marks with feature-specific visuals: the authoritative TUKI CAD render, independent finger-control tracks, browser voice waveform, pose timeline, Simon sequence, finger-count scale, and three game shapes.
 - Added a playable Rock Paper Scissors mode to Studio. Its Home card opens the game directly; it maps the selected move onto the existing shared digital-twin gesture state and tests outcome logic.
 - Updated the product specification and design-system guidance for the feature layout and game behavior.
 
-## 0.3.1 â€” Featured digital twin card
+## 0.3.1 — Featured digital twin card
 
 - Reworked the Web digital twin item in the shared architecture diagram into a responsive featured layout with grouped status, title, description, actual TUKI preview, and a working Launch Studio link.
 - Kept the simulation as a separately selectable architecture component and preserved the distinction from the proposed physical hardware path.
-- Re-rendered the Intelligence section's model still from the shared GLB at 2x resolution (2020 Ã— 1344) and removed the embedded hero controls and labels from that image.
-- Removed the repeated architecture summary beneath â€œOne idea. Two paths.â€ so the interactive diagram carries that explanation.
+- Re-rendered the Intelligence section's model still from the shared GLB at 2x resolution (2020 × 1344) and removed the embedded hero controls and labels from that image.
+- Removed the repeated architecture summary beneath “One idea. Two paths.” so the interactive diagram carries that explanation.
 - Replaced the earlier duplicated architecture stories with a concise camera-led concept on Home and a four-stage interactive path on Technology.
-- Updated the project architecture to the intended camera input â†’ vision interpretation â†’ web digital twin â†’ future robotic hand direction, with implemented and planned stages clearly labeled.
+- Updated the project architecture to the intended camera input → vision interpretation → web digital twin → future robotic hand direction, with implemented and planned stages clearly labeled.
 
-## 0.3.0 â€” Editorial product storytelling
+## 0.3.0 — Editorial product storytelling
 
 - Rebalanced the Home movement story into a copy-and-product-render composition using a static view sourced from the authoritative TUKI GLB.
 - Replaced the small Home architecture preview and Technology flow with a shared, interactive architecture visualization that clearly separates planned hardware integration from the implemented browser simulation.
 - Added scroll-triggered reveals, keyboard-selectable component details, and responsive layouts for desktop, tablet, and mobile.
 - Captured before/after section screenshots in `docs/visual-review/` and documented the storytelling patterns and reduced-motion behavior.
 
-## 0.2.0 â€” Repository and V6 asset organization
+## 0.2.0 — Repository and V6 asset organization
 
 - Organized the current print manifest under `hardware/printables/` and the supplied drawer STEP/CadQuery sources under `hardware/cad/editable/`.
-- Archived non-current V2â€“V5 assemblies, legacy modular-box beds, print-coordinate duplicates, previews, and old model-generation helpers outside active web and manufacturing paths. Removed exact duplicate GLBs after SHA-256 comparison.
+- Archived non-current V2–V5 assemblies, legacy modular-box beds, print-coordinate duplicates, previews, and old model-generation helpers outside active web and manufacturing paths. Removed exact duplicate GLBs after SHA-256 comparison.
 - Promoted the V6 articulated hand and horizontal drawer GLB to `web/public/models/tuki.glb`; Home and Studio share this model.
 - Updated the renderer and model check for V6 drawer nodes while retaining all five finger clips and the existing centralized pose API.
 - Added a single printing manifest/checklist and documented unverified drawer mounting, electronics clearance, and cable fit.
 - Updated repository instructions, product specification, architecture, CAD assembly, digital-twin, design-system, and README documentation to reflect current structure and status.
 
-## 0.1.0 â€” Web simulation foundation
+## 0.1.0 — Web simulation foundation
 
 - Established the Next.js application under `web/` with Home, Studio, Technology, localization, normalized hand simulation, gestures, games, voice recognition support, and local sequence authoring.
 - Added the shared articulated CAD viewer, simulation-only interaction boundary, and documentation for the future NXP controller.

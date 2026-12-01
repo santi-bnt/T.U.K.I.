@@ -1,8 +1,8 @@
 # Decision log
 
-## 2026-11-21 — V2N shared web model
+## 2026-11-26 — Active V2N + V4 R1 web assembly
 
-Use `web/public/models/tuki-v2n.glb` for Home and Studio through the shared twin. Map the existing normalized controls to the V2N joints using the manual rig; retain all five glTF clips without playing them concurrently. The owner states that V2N was developed by the project team from scratch with AI-assisted parametric CAD and directed public-release preparation. A targeted review found no concrete third-party material in the active GLB or two previews. Record the statement separately from technical evidence; it is not third-party authorization or proof of absolute independence. Missing CAD history remains a traceability reservation, not a blocker by itself. Physical validation remains incomplete.
+Use `web/public/models/tuki-v2n-v4-r1.glb` for Home and Studio through the shared `TukiDigitalTwin`; Technology uses a still from the same asset. Keep the 14 V2N joints, five `CLOSE_*` clips, normalized `HandPose`, and manual pose rig. The owner reports team-created AI-assisted V2N parametric CAD and directs release of the current web assets. That statement is separate from technical inspection and is not third-party authorization or a legal certification. The GLB is visual only; physical fit, tendon behavior and complete actuation remain unvalidated.
 
 The 2026-11-19 V6 model decision below is historical and superseded for the active website model.
 

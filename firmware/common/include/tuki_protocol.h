@@ -3,6 +3,7 @@
 
 #include <stddef.h>
 #include <stdint.h>
+#include <stdbool.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -45,6 +46,8 @@ typedef enum {
 /* Parse one command without modifying the input. `length` excludes LF. */
 tuki_parse_result_t tuki_parse_line(const char *line, size_t length, tuki_command_t *out);
 const char *tuki_parse_result_name(tuki_parse_result_t result);
+/* Read the `a0`/`a1` arm-state field from the KL25Z STATUS response. */
+bool tuki_parse_status_armed(const char *line, bool *armed);
 
 #ifdef __cplusplus
 }
