@@ -146,6 +146,25 @@
 .architecture-visual-technology .architecture-node b { font-size: clamp(11px, .92vw, 14px); }
 .architecture-visual-technology .simulation-feature { background: #1b1a16; }
 
+.design-credit {
+  display: grid;
+  grid-template-columns: minmax(260px, .82fr) minmax(0, 1.18fr);
+  align-items: start;
+  gap: clamp(38px, 6.5vw, 96px);
+  border-top: 1px solid #ffffff0d;
+}
+.design-credit-copy { max-width: 470px; }
+.design-credit-copy .eyebrow { margin-bottom: 18px; }
+.design-credit-copy h2 { font-size: clamp(46px, 5.1vw, 70px); line-height: 1.02; margin-bottom: 22px; }
+.design-credit-copy .body-large { max-width: 430px; font-size: 14px; line-height: 1.8; }
+.design-credit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.design-credit-card { min-width: 0; min-height: 170px; padding: 19px 18px 17px; border: 1px solid #ffffff14; background: linear-gradient(145deg, #1a1b18, #151613); }
+.design-credit-card > span { color: #c5a573; font: 8px var(--mono); letter-spacing: .08em; }
+.design-credit-card h3 { margin: 17px 0 9px; color: var(--paper); font-size: 15px; font-weight: 500; }
+.design-credit-card p { max-width: 440px; margin: 0; color: #a6a69e; font-size: 11px; line-height: 1.75; }
+.design-credit-card a { color: #ded2bd; text-decoration: underline; text-decoration-color: #8f744d; text-underline-offset: 3px; }
+.design-credit-card a:hover { color: var(--amber); }
+
 @media (max-width: 1100px) {
   .manifesto { padding-left: 6vw !important; padding-right: 6vw !important; gap: 28px 5vw; }
   .architecture-preview { padding-left: 6vw; padding-right: 6vw; gap: 26px 4vw; }
@@ -169,6 +188,11 @@
   .tech-flow-note { margin-top: 26px; }
   .architecture-visual-technology { padding: 24px; }
   .architecture-visual-technology .architecture-node { min-height: 86px; }
+  .design-credit { grid-template-columns: 1fr; gap: 28px; padding-left: 6vw; padding-right: 6vw; }
+  .design-credit-copy { max-width: 680px; }
+  .design-credit-copy h2 { font-size: clamp(46px, 6.2vw, 62px); }
+  .design-credit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .design-credit-card { min-height: 0; }
 }
 
 @media (max-width: 600px) {
@@ -221,6 +245,12 @@
   .tech-flow-note { margin-top: 20px; }
   .architecture-visual-technology { padding: 13px; }
   .architecture-visual-technology .architecture-node { min-height: 86px; }
+  .design-credit { display: grid; grid-template-columns: 1fr; gap: 30px; padding: 72px 23px 84px; }
+  .design-credit-copy h2 { font-size: clamp(43px, 12vw, 54px); }
+  .design-credit-copy .body-large { font-size: 11px; }
+  .design-credit-grid { grid-template-columns: 1fr; gap: 10px; }
+  .design-credit-card { padding: 16px; }
+  .design-credit-card h3 { margin-top: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

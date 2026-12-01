@@ -72,11 +72,35 @@ export default function Technology() {
       <Link className="button button-light" href="/studio">Explore the simulation <ArrowUpRight size={15} /></Link>
     </section>
 
-    <section className="boundaries" id="credits" aria-labelledby="credits-title">
-      <p className="eyebrow">DESIGN CREDIT</p>
-      <h2 id="credits-title">Built on shared<br /><em>ideas and work.</em></h2>
-      <p className="body-large">The shared browser twin now combines the owner-supplied V2N articulated hand with the V4 R1 CAD assembly and five detailed, nominal SG90 reference models. The R1 parts are triangulated from the supplied assembly STEP; the SG90 positions follow the R1 pulley-axis coordinates. The servo body dimensions remain nominal, and the palm-to-wrist interface, physical servo clearances, door sweep, electronics fit and tendon routing have not been validated as a physical assembly. The GLB is a visual asset, not manufacturing data. Provenance and limits: <Link href="/technology#credits">asset notes</Link> and `docs/TUKI_R1_WEB_ASSEMBLY.md`.</p>
-      <p className="body-large">Earlier TUKI prototypes explored and adapted Shapekit&apos;s <a href="https://shapekit.cc/robot-hand" target="_blank" rel="noreferrer">Tendon-Driven Robot Hand</a>, offered under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noreferrer">CC BY-NC 4.0</a>. That license permits adaptations under its conditions; it does not automatically classify every later TUKI component. No exact matching facets were detected between the earlier V2N STL meshes and the inspected Shapekit references; this does not certify mechanical independence. Shapekit is not affiliated with or endorsing TUKI.</p>
+    <section className="boundaries design-credit" id="credits" aria-labelledby="credits-title">
+      <div className="design-credit-copy">
+        <p className="eyebrow">DESIGN CREDIT</p>
+        <h2 id="credits-title">Built on shared<br /><em>ideas and work.</em></h2>
+        <p className="body-large">The browser twin brings the project&apos;s articulated hand and forearm assembly into one interactive visual reference. Its geometry helps explain TUKI; it does not certify a physical assembly.</p>
+      </div>
+
+      <div className="design-credit-grid" aria-label="Design provenance and model limits">
+        <article className="design-credit-card">
+          <span>01 / CURRENT ASSEMBLY</span>
+          <h3>V2N + V4 R1</h3>
+          <p>The web twin combines the owner-supplied V2N articulated hand, V4 R1 assembly triangulated from the supplied STEP, and five nominal SG90 references positioned from R1 pulley-axis coordinates.</p>
+        </article>
+        <article className="design-credit-card">
+          <span>02 / MODEL LIMITS</span>
+          <h3>Visual reference only</h3>
+          <p>Servo dimensions are nominal. The palm-to-wrist interface, clearances, door sweep, electronics fit, and tendon routing have not been validated as a physical assembly. The GLB is not manufacturing data.</p>
+        </article>
+        <article className="design-credit-card">
+          <span>03 / HISTORICAL REFERENCE</span>
+          <h3>Earlier prototypes</h3>
+          <p>Earlier TUKI prototypes explored and adapted Shapekit&apos;s <a href="https://shapekit.cc/robot-hand" target="_blank" rel="noreferrer">Tendon-Driven Robot Hand</a>.</p>
+        </article>
+        <article className="design-credit-card">
+          <span>04 / LICENSE &amp; ATTRIBUTION</span>
+          <h3>CC BY-NC 4.0</h3>
+          <p>The license permits adaptations under its conditions; it does not automatically classify every later TUKI component. No exact matching facets were detected in the reviewed earlier V2N STL meshes, which does not certify mechanical independence. Shapekit is not affiliated with or endorsing TUKI. <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noreferrer">Read the license</a>.</p>
+        </article>
+      </div>
     </section>
   </div>;
 }
