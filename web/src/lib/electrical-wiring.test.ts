@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { getConnectionsForFocus, WIRING_CONNECTIONS } from "@/lib/electrical-wiring";
+
+const servoPwmSource = readFileSync(
+  resolve(process.cwd(), "../firmware/kl25z/src/servo_pwm.c"),
+  "utf8",
+);
 
 describe("firmware-aligned electrical connection reference", () => {
   it("documents the crossed UART pins and rate used by the firmware", () => {
@@ -25,6 +32,26 @@ describe("firmware-aligned electrical connection reference", () => {
       "PTE31 / TPM0_CH4 / J2-13",
     ]);
     expect(pwm[4].warning).toContain("PTC8 is TPM0_CH6");
+  });
+
+  it("keeps the pinky wiring table aligned with the KL25Z firmware pin mux", () => {
+    const ports = servoPwmSource.match(/kServoPorts\[TUKI_SERVO_COUNT\]\s*=\s*\{([^}]+)\}/)?.[1];
+    const pins = servoPwmSource.match(/kServoPins\[TUKI_SERVO_COUNT\]\s*=\s*\{([^}]+)\}/)?.[1];
+    const channels = servoPwmSource.match(/kServoChannels\[TUKI_SERVO_COUNT\]\s*=\s*\{([^}]+)\}/)?.[1];
+    const mux = servoPwmSource.match(/kServoMux\[TUKI_SERVO_COUNT\]\s*=\s*\{([^}]+)\}/)?.[1];
+
+    expect(ports).toBeDefined();
+    expect(pins).toBeDefined();
+    expect(channels).toBeDefined();
+    expect(mux).toBeDefined();
+    expect(ports?.split(",").map((value) => value.trim())).toEqual([
+      "PORTC", "PORTC", "PORTC", "PORTC", "PORTE",
+    ]);
+    expect(pins?.split(",").map((value) => Number.parseInt(value.trim(), 10))).toEqual([1, 2, 3, 4, 31]);
+    expect(channels?.split(",").map((value) => Number.parseInt(value.trim(), 10))).toEqual([0, 1, 2, 3, 4]);
+    expect(mux).toContain("kPORT_MuxAlt3");
+    expect(WIRING_CONNECTIONS.find((connection) => connection.id === "pwm-pinky")?.kl25)
+      .toBe("PTE31 / TPM0_CH4 / J2-13");
   });
 
   it("keeps board power separate from the external servo rail", () => {
