@@ -6,59 +6,59 @@
 .tech-hero .hero-topline{position:absolute;display:flex;justify-content:space-between;align-items:center;gap:12px;font:8px var(--mono);letter-spacing:.08em;color:#aaa99f}
 .electrical-architecture,.firmware-flow-section,.signal-process-section{padding:72px 8vw;border-top:1px solid #ffffff0c}
 .electrical-architecture{background:#171815}
-.wiring-focus-list{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px}
-.wiring-focus-list button{padding:9px 11px;border:1px solid #3a3b35;background:#191a17;color:#c5c4bb;font-size:12px;cursor:pointer;transition:background-color .18s,border-color .18s,color .18s}
-.wiring-focus-list button:hover,.wiring-focus-list button[aria-pressed="true"]{border-color:#aa8956;background:#242119;color:#f0d2a2}
-.wiring-diagram-scroll{overflow-x:auto;overscroll-behavior-inline:contain;border:1px solid #343530;background:#111210;scrollbar-color:#6f6046 #191a17}
-.wiring-diagram{display:block;width:100%;min-width:850px;height:auto;background:#111210}
-.wiring-diagram text{font-family:var(--sans);fill:#e8e5dc}
-.wiring-diagram .wiring-title{font-size:19px;font-weight:600}
-.wiring-diagram .wiring-copy{font-size:14px;fill:#b5b4aa}
-.wiring-diagram .wiring-mono{font:13px var(--mono);fill:#dedbd2}
-.wiring-diagram .wiring-note{font-size:13px;fill:#d4b984}
-.wiring-diagram .wiring-line-label{font:11px var(--mono);fill:#aaa99f}
-.wiring-diagram .wiring-ground-label{font:14px var(--mono);fill:#c7c8c0}
-.wiring-diagram .wiring-warning{font-size:12px;fill:#f1bf91}
-.wiring-card{stroke-width:1.5}
-.wiring-board{fill:#182b29;stroke:#557b70}
-.wiring-servo{fill:#22251f;stroke:#606257}
-.wiring-power{fill:#292117;stroke:#a17d4e}
-.wiring-rule{stroke:#41443d}
-.wiring-servo-signal{fill:#c5a6e3}
-.wiring-red{fill:#ff9696!important}
-.wiring-connection{fill:none;stroke-width:2.5;transition:opacity .2s,stroke-width .2s}
-.wiring-connection.uart-tx{stroke:#63b3ed;marker-end:url(#wiring-arrow-blue)}
-.wiring-connection.uart-rx{stroke:#68d391;marker-end:url(#wiring-arrow-green)}
-.wiring-connection.pwm{stroke:#c5a6e3}
-.wiring-connection.power{stroke:#fc8181}
-.wiring-connection.ground{stroke:#858a8d;stroke-dasharray:7 5}
-.wiring-connection.is-highlighted{stroke:#ffd08a!important;stroke-width:5;opacity:1}
-.wiring-connection.is-dimmed{opacity:.09}
-.wiring-diagram marker path{fill:context-stroke}
-.wiring-legend{display:flex;flex-wrap:wrap;gap:8px 16px;padding:12px 2px;color:#bcbab1;font-size:11px}
-.wiring-legend span{display:inline-flex;align-items:center;gap:7px}
-.wiring-legend span::before{content:"";display:inline-block;width:19px;border-top:2px solid}
-.legend-uart-tx::before{border-color:#63b3ed!important}
-.legend-uart-rx::before{border-color:#68d391!important}
-.legend-pwm::before{border-color:#c5a6e3!important}
-.legend-power::before{border-color:#fc8181!important}
-.legend-ground::before{border-color:#858a8d!important;border-top-style:dashed!important}
-.wiring-selection-summary{display:grid;grid-template-columns:minmax(140px,.32fr) 1fr;gap:18px;padding:13px 16px;margin-top:12px;border-left:2px solid #af8c58;background:#1a1b18}
-.wiring-selection-summary span{color:#d0b17d;font:10px var(--mono);letter-spacing:.06em}
-.wiring-selection-summary p{margin:0;color:#c4c2b9;font-size:13px;line-height:1.6}
-.wiring-table-wrap{margin-top:17px;border:1px solid #3c3d37;overflow:auto}
-.wiring-table{width:100%;border-collapse:collapse;text-align:left;font-size:12px;line-height:1.5}
-.wiring-table th,.wiring-table td{padding:12px 13px;border-bottom:1px solid #33342f;vertical-align:top}
-.wiring-table thead th{background:#20211d;color:#d1c4aa;font:10px var(--mono);letter-spacing:.045em}
-.wiring-table tbody th{min-width:155px;color:#edeae1;font-weight:500}
-.wiring-table td{color:#c0bfb6}
-.wiring-table td:nth-child(2),.wiring-table td:nth-child(3){font-family:var(--mono);font-size:11px}
+.wiring-overview{padding:20px;border:1px solid #33342f;background:#141512}
+.wiring-overview-flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(112px,.55fr) minmax(0,1.08fr) minmax(92px,.42fr) minmax(0,.9fr);align-items:stretch;gap:12px}
+.wiring-overview-node{min-width:0;min-height:142px;padding:16px;border:1px solid #363832;background:#191a17;display:flex;flex-direction:column;align-items:flex-start}
+.wiring-overview-node>span,.wiring-rail-card small{color:#aaa99f;font:9px var(--mono);letter-spacing:.08em}
+.wiring-overview-node h3{margin:11px 0 7px;color:#f1efe8;font-size:18px;font-weight:500;letter-spacing:-.035em}
+.wiring-overview-node p{margin:0;color:#b0afa6;font-size:12px;line-height:1.5}
+.wiring-overview-node>small{margin-top:auto;padding-top:12px;color:#d0b17d;font:10px var(--mono);line-height:1.5}
+.node-communications{border-top:2px solid #7798a8}.node-controller{border-top:2px solid #bf9b68}.node-actuators{border-top:2px solid #a78fb6}
+.wiring-overview-link{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;color:#c7a778;text-align:center}
+.wiring-overview-link span{font:9px var(--mono);line-height:1.5;letter-spacing:.02em}
+.wiring-overview-link svg{width:100%;max-width:48px;stroke-width:1.35}
+.is-bidirectional svg{max-width:42px}
+.wiring-overview-rails{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) minmax(0,1.2fr);align-items:center;gap:12px;margin:14px 0 0;padding-top:14px;border-top:1px solid #2e302a}
+.wiring-rail-card{display:flex;align-items:center;gap:11px;min-width:0}
+.rail-symbol{display:grid;place-items:center;flex:0 0 30px;height:30px;border:1px solid #6d5738;border-radius:50%;color:#d2ad75;font:10px var(--mono)}
+.wiring-rail-card div{display:grid;gap:4px;min-width:0}.wiring-rail-card b{color:#e6e3da;font-size:11px;font-weight:500}.wiring-rail-card span:last-child{color:#999990;font-size:10px;line-height:1.45}
+.wiring-common-ground{display:flex;align-items:center;gap:8px;margin:0;color:#adaea5;font-size:10px;line-height:1.5}
+.wiring-common-ground span{width:17px;border-top:1px dashed #858a8d;flex:none}
+.wiring-inspector{margin-top:30px}
+.wiring-inspector-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:13px}
+.wiring-inspector-heading .tech-kicker{margin-bottom:6px}.wiring-inspector-heading h3{margin:0;color:#eeeae0;font-size:22px;font-weight:500;letter-spacing:-.04em}
+.wiring-focus-select{display:flex;align-items:center;gap:10px;color:#aaa99f;font-size:11px}
+.wiring-focus-select select{min-width:178px;max-width:240px;padding:9px 34px 9px 11px;border:1px solid #42433b;border-radius:2px;background:#1b1c18;color:#e5e1d7;font:11px var(--sans)}
+.wiring-focus-select select:focus-visible,.wiring-view-switch button:focus-visible,.wiring-route:focus-visible{outline:2px solid #d6b278;outline-offset:3px}
+.wiring-view-switch{display:flex;gap:4px;padding:4px;width:max-content;max-width:100%;overflow-x:auto;border:1px solid #34352f;background:#141512;scrollbar-width:thin;scrollbar-color:#776648 #1b1c18}
+.wiring-view-switch button{flex:0 0 auto;padding:8px 13px;border:1px solid transparent;background:transparent;color:#a8a89f;font-size:11px;white-space:nowrap;cursor:pointer;transition:color .18s,border-color .18s,background-color .18s}
+.wiring-view-switch button:hover{color:#ece8de}.wiring-view-switch button[aria-pressed="true"]{border-color:#6e5b3f;background:#28251e;color:#e4c18d}
+.wiring-view-description{margin:10px 0 12px;color:#999990;font-size:11px;line-height:1.55}
+.wiring-route-list{display:grid;gap:5px}
+.wiring-route{display:grid;grid-template-columns:minmax(135px,.65fr) minmax(0,1fr) 32px minmax(0,1fr) minmax(128px,.72fr);align-items:center;gap:12px;width:100%;min-height:66px;padding:10px 13px;border:1px solid #30312b;background:#191a17;color:#e4e1d8;text-align:left;cursor:pointer;transition:opacity .18s,border-color .18s,background-color .18s}
+.wiring-route:hover{border-color:#575346;background:#1d1e1a}.wiring-route.is-highlighted,.wiring-route[aria-pressed="true"]{border-color:#8a704b;background:#211f1a}.wiring-route.is-dimmed{opacity:.34}
+.wiring-route-name,.wiring-route-source,.wiring-route-destination{display:grid;gap:5px;min-width:0}.wiring-route-name small,.wiring-route-source small,.wiring-route-destination small{color:#888980;font:8px var(--mono);letter-spacing:.07em}.wiring-route-name b,.wiring-route-source b,.wiring-route-destination b{font-size:11px;font-weight:500;line-height:1.45;overflow-wrap:anywhere}.wiring-route-name small{color:#c2a373}.wiring-route-source b,.wiring-route-destination b{font:10px var(--mono);color:#d2d0c7}
+.wiring-route-arrow{display:flex;align-items:center;justify-content:center}.wiring-route-arrow i{position:relative;width:100%;border-top:1px solid #858a8d}.wiring-route-arrow i::after{content:"";position:absolute;right:0;top:-3px;width:5px;height:5px;border-top:1px solid #858a8d;border-right:1px solid #858a8d;transform:rotate(45deg)}
+.wiring-route-communication .wiring-route-arrow i{border-color:#7e9cad}.wiring-route-communication .wiring-route-arrow i::after{border-color:#7e9cad}.wiring-route-actuator .wiring-route-arrow i{border-color:#ab94ba}.wiring-route-actuator .wiring-route-arrow i::after{border-color:#ab94ba}.wiring-route-power .wiring-route-arrow i{border-color:#b98a60}.wiring-route-power .wiring-route-arrow i::after{border-color:#b98a60}
+.wiring-route-signal{color:#aaa99f;font-size:10px;line-height:1.45}.wiring-empty-state{padding:18px;color:#aaa99f;font-size:12px}
+.wiring-selection-summary{display:grid;grid-template-columns:minmax(150px,.35fr) 1fr;gap:16px;padding:12px 14px;margin-top:13px;border-left:2px solid #af8c58;background:#1a1b18}
+.wiring-selection-summary span{color:#d0b17d;font:9px var(--mono);letter-spacing:.06em}.wiring-selection-summary p{margin:0;color:#aaa99f;font-size:11px;line-height:1.5}
+.wiring-table-wrap{margin-top:9px;border:1px solid #34352f;overflow:auto}
+.wiring-table-hint{display:none}
+.wiring-table{width:100%;border-collapse:collapse;text-align:left;font-size:11px;line-height:1.5}
+.wiring-table th,.wiring-table td{padding:10px 11px;border-bottom:1px solid #30312b;vertical-align:top}
+.wiring-table thead th{background:#1d1e1a;color:#cdb78f;font:9px var(--mono);letter-spacing:.045em}
+.wiring-table tbody th{min-width:142px;color:#e8e5dc;font-weight:500}
+.wiring-table td{color:#bdbbb2}.wiring-table td:nth-child(2),.wiring-table td:nth-child(3){font-family:var(--mono);font-size:10px;overflow-wrap:anywhere}
 .wiring-table tbody tr:last-child th,.wiring-table tbody tr:last-child td{border-bottom:0}
-.wiring-table td small{display:block;margin-top:5px;color:#b79b70;font-size:11px;line-height:1.45}
-.wiring-bottom-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:25px;padding-top:18px}
-.wiring-bottom-row p,.wiring-validation-note{margin:0;color:#a6a59c;font-size:12px;line-height:1.7}
-.wiring-validation-note{margin-top:13px;font-size:11px;color:#898a82}
-.wiring-bottom-row .text-link{white-space:nowrap}
+.wiring-table td small{display:block;margin-top:4px;color:#b79b70;font-size:10px;line-height:1.4}
+.wiring-safety-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
+.wiring-safety-grid p{margin:0;padding:11px 12px;border-top:1px solid #414139;color:#a9a99f;font-size:10px;line-height:1.55}.wiring-safety-grid b{color:#ddd8cb;font-weight:500}
+.wiring-bottom-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;padding-top:18px}
+.wiring-bottom-row p,.wiring-validation-note{margin:0;color:#a6a59c;font-size:11px;line-height:1.65}
+.wiring-bottom-row code{color:#d3bd96;font:10px var(--mono)}
+.wiring-bottom-row .text-link{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.wiring-validation-note{margin-top:10px;font-size:10px;color:#898a82}
 
 .firmware-flow-section{background:#121310}
 .firmware-flow-list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding:0;margin:0;list-style:none;counter-reset:none}
@@ -151,11 +151,15 @@
 .project-status{padding-top:60px;padding-bottom:64px}
 .project-status-grid{margin-top:26px}
 .project-status-grid article{min-height:175px}
-.panel-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin}
-.panel-tabs .tab{flex:0 0 auto}
-.studio-page .controls-panel .panel-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:auto;overflow:visible;white-space:normal}
-.studio-page .controls-panel .panel-tabs .tab{min-width:0;white-space:normal}
-.studio-page .controls-panel .panel-tabs .tab:last-child{grid-column:1/-1}
+.studio-tool-nav-frame{position:relative;min-width:0;height:47px;border-bottom:1px solid #34352f;background:#171815}
+.studio-tool-nav{display:flex;align-items:stretch;gap:3px;height:100%;padding:0 10px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#756145 #1b1c18;white-space:nowrap;scroll-behavior:smooth}
+.studio-tool-nav::-webkit-scrollbar{height:4px}.studio-tool-nav::-webkit-scrollbar-track{background:#1b1c18}.studio-tool-nav::-webkit-scrollbar-thumb{background:#756145;border-radius:4px}
+.studio-tool-button{position:relative;display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;min-height:36px;margin-block:auto;padding:0 11px;border:1px solid transparent;border-radius:2px;background:transparent;color:#999990;font-size:10px;white-space:nowrap;cursor:pointer;transition:color .18s,border-color .18s,background-color .18s}
+.studio-tool-button:hover{border-color:#3e3d36;background:#1d1e1a;color:#e2dfd5}.studio-tool-button.is-active{border-color:#65543a;background:#24221c;color:#e5c28e}
+.studio-tool-button.is-active::after{position:absolute;right:9px;bottom:2px;left:9px;height:1px;background:#c99855;content:""}
+.studio-tool-button:focus-visible{z-index:1;outline:2px solid #d8b77f;outline-offset:-2px;color:#f1eee5}
+.studio-tool-nav-frame.has-more-tools::after{position:absolute;top:0;right:0;bottom:4px;display:flex;align-items:center;width:38px;padding-left:9px;background:linear-gradient(90deg,#17181500,#171815 42%);color:#c3a477;font:9px var(--mono);content:"→";pointer-events:none}
+.camera-tracking-layout .studio-tool-nav-frame{grid-column:1/-1;grid-row:1}
 
 @media(max-width:1050px){
   .firmware-flow-list{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -168,25 +172,37 @@
   .technical-section-head h2{font-size:36px}
   .technical-section-head>p{font-size:13px}
   .electrical-architecture,.firmware-flow-section,.signal-process-section{padding:48px 20px}
-  .wiring-diagram-scroll::before{content:"Swipe the diagram horizontally to inspect every pin";display:block;padding:9px 11px;color:#aaa99f;font-size:11px;border-bottom:1px solid #343530}
-  .wiring-diagram{width:850px;min-width:850px}
-  .wiring-focus-list{gap:5px}
-  .wiring-focus-list button{padding:8px 9px;font-size:11px}
-  .wiring-legend{gap:7px 12px;font-size:10px}
+  .wiring-overview{padding:14px}
+  .wiring-overview-flow{grid-template-columns:minmax(0,1fr);gap:7px}
+  .wiring-overview-node{min-height:0;padding:13px}
+  .wiring-overview-node h3{margin:7px 0 4px;font-size:16px}
+  .wiring-overview-node>small{padding-top:7px}
+  .wiring-overview-link{min-height:36px;flex-direction:row;gap:8px}
+  .wiring-overview-link svg{width:auto;max-width:none;transform:rotate(90deg)}
+  .wiring-overview-rails{grid-template-columns:1fr;gap:11px;margin-top:12px;padding-top:12px}
+  .wiring-inspector{margin-top:24px}
+  .wiring-inspector-heading{align-items:flex-start;flex-direction:column;gap:11px}
+  .wiring-focus-select{width:100%;justify-content:space-between}
+  .wiring-focus-select select{flex:1;max-width:none}
+  .wiring-view-switch{width:100%;justify-content:flex-start}
+  .wiring-route{grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:8px 10px;padding:10px}
+  .wiring-route-name{grid-column:1/-1;grid-row:1;display:flex;align-items:center;gap:8px}
+  .wiring-route-name b{font-size:11px}
+  .wiring-route-source{grid-column:1;grid-row:2}.wiring-route-arrow{grid-column:2;grid-row:2}.wiring-route-destination{grid-column:3;grid-row:2}
+  .wiring-route-signal{grid-column:1/-1;grid-row:3;padding-top:5px;border-top:1px solid #30312b}
+  .wiring-route-source b,.wiring-route-destination b{font-size:9px}
   .wiring-selection-summary{grid-template-columns:1fr;gap:6px;padding:11px 13px}
-  .wiring-table-wrap{overflow:visible;border:0}
-  .wiring-table,.wiring-table tbody{display:block;width:100%}
-  .wiring-table thead{display:none}
-  .wiring-table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;padding:10px 12px;margin-bottom:8px;border:1px solid #393a34;background:#181916}
-  .wiring-table th,.wiring-table td{display:block;padding:6px 0;border:0;min-width:0;overflow-wrap:anywhere}
-  .wiring-table tbody th{grid-column:1/-1;padding-bottom:8px;border-bottom:1px solid #343530}
-  .wiring-table td::before{display:block;margin-bottom:4px;color:#999990;font:10px var(--mono)}
-  .wiring-table td:nth-of-type(3),.wiring-table td:nth-of-type(4){grid-column:1/-1}
-  .wiring-table td:nth-of-type(1)::before{content:"KL25Z"}
-  .wiring-table td:nth-of-type(2)::before{content:"ESP32"}
-  .wiring-table td:nth-of-type(3)::before{content:"SIGNAL"}
-  .wiring-table td:nth-of-type(4)::before{content:"FUNCTION / CAUTION"}
-  .wiring-table td:nth-of-type(2),.wiring-table td:nth-of-type(3){font-size:11px}
+  .wiring-table-hint{display:block;margin:12px 0 0;color:#999990;font-size:10px}
+  .wiring-table-wrap{overflow:auto;border:1px solid #34352f;overscroll-behavior-inline:contain;scrollbar-color:#756145 #1b1c18}
+  .wiring-table{display:table;width:max-content;min-width:760px}
+  .wiring-table thead{display:table-header-group}
+  .wiring-table tbody{display:table-row-group}
+  .wiring-table tr{display:table-row;background:transparent}
+  .wiring-table th,.wiring-table td{display:table-cell;padding:9px 10px;min-width:0;border-bottom:1px solid #30312b;overflow-wrap:normal}
+  .wiring-table tbody th{min-width:140px;padding-bottom:9px;border-bottom:1px solid #30312b}
+  .wiring-table td::before{content:none}
+  .wiring-table td:nth-child(2),.wiring-table td:nth-child(3){font-size:10px}
+  .wiring-safety-grid{grid-template-columns:1fr;gap:4px}
   .wiring-bottom-row{grid-template-columns:1fr;gap:8px}
   .wiring-bottom-row .text-link{justify-self:start}
   .firmware-flow-section{padding-top:48px;padding-bottom:48px}
@@ -216,13 +232,17 @@
   .project-status{padding:48px 23px}
   .studio-header{flex-wrap:wrap}
   .studio-status{width:100%;margin-top:0}
-  .studio-page .controls-panel .panel-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .studio-tool-nav-frame{height:45px}
+  .studio-tool-nav{padding-inline:6px}
+  .studio-tool-button{min-height:34px;padding-inline:10px;font-size:10px}
+  .wiring-bottom-row{grid-template-columns:1fr;gap:11px}
+  .wiring-bottom-row .text-link{justify-self:start}
 }
 @media(max-width:400px){
   .filter-lab-controls{grid-template-columns:1fr}
   .filter-lab-controls>p{grid-column:auto}
   .filter-stage-values div{padding:8px 6px}
   .filter-stage-values b{font-size:12px}
-  .wiring-focus-list button{font-size:10px;padding:7px}
+  .studio-tool-button{padding-inline:9px;font-size:9px}
 }
-@media(prefers-reduced-motion:reduce){.wiring-connection,.wiring-focus-list button,.filter-scenario-list button{transition:none}}
+@media(prefers-reduced-motion:reduce){.wiring-route,.wiring-view-switch button,.studio-tool-button,.filter-scenario-list button{transition:none}}

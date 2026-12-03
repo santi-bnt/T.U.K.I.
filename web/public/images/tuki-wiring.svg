@@ -1,105 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 1020" role="img" aria-labelledby="title desc">
-  <title id="title">TUKI wiring: ESP32, FRDM-KL25Z and five SG90 servos</title>
-  <desc id="desc">UART is crossed at 115200 baud between ESP32 GPIO17/GPIO16 and KL25Z PTE1/PTE0. Five TPM0 PWM channels drive individual servo signals. Servos use a separate regulated 5 volt supply and share ground with both boards. Boards use their own USB power.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 840" role="img" aria-labelledby="title description">
+  <title id="title">TUKI electrical architecture and pin reference</title>
+  <desc id="description">ESP32 communicates with an NXP FRDM-KL25Z over crossed 3.3 volt UART at 115200 baud, 8N1. The KL25Z provides five independent PWM signals to five SG90 servos. A separate regulated 5 volt supply powers the servos, with a common ground. The boards use separate USB power.</desc>
   <defs>
-    <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#63b3ed"/></marker>
-    <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#68d391"/></marker>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#c7a778"/></marker>
     <style>
-      text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#edf2f7}.mono{font-family:Consolas,monospace}.muted{fill:#9aa8b8}.tiny{font-size:13px}.small{font-size:15px}.label{font-size:17px;font-weight:600}.title{font-size:30px;font-weight:700}.card{fill:#17212c;stroke:#334454;stroke-width:1.5}.board{fill:#182b32;stroke:#4b817b;stroke-width:2}.servo{fill:#242b38;stroke:#59677a;stroke-width:1.4}.header{fill:#253644;stroke:#536779;stroke-width:1}.wireBlue{fill:none;stroke:#63b3ed;stroke-width:3;marker-end:url(#arrow-blue)}.wireGreen{fill:none;stroke:#68d391;stroke-width:3;marker-end:url(#arrow-green)}.wirePwm{fill:none;stroke:#c4a7e7;stroke-width:2.5}.wireRed{fill:none;stroke:#fc8181;stroke-width:3}.wireGnd{fill:none;stroke:#75808c;stroke-width:2;stroke-dasharray:7 5}.rule{stroke:#3c4a58;stroke-width:1}.chip{fill:#101820;stroke:#4b647a;stroke-width:1.2}.warn{fill:#30251b;stroke:#b7791f;stroke-width:1.3}.safe{fill:#1b2a23;stroke:#4b8060;stroke-width:1.2}
+      text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#e9e6dd}.mono{font-family:Consolas,monospace}.muted{fill:#a5a59c}.warm{fill:#d1b17b}.tiny{font-size:13px}.small{font-size:16px}.label{font-size:19px;font-weight:600}.title{font-size:32px;font-weight:500;letter-spacing:-1px}.kicker{font-size:11px;letter-spacing:1.6px;fill:#c3a477}.card{fill:#191a17;stroke:#41423b;stroke-width:1.3}.esp{stroke:#718f9c}.controller{stroke:#bd9a68}.actuator{stroke:#9b88aa}.power{stroke:#927049}.route{fill:none;stroke:#899095;stroke-width:1.5}.uart{stroke:#7e9cad}.pwm{stroke:#a992b9}.rail{stroke:#b98a60}.ground{stroke:#858a8d;stroke-dasharray:7 5}.rule{stroke:#383a33;stroke-width:1}.tag{fill:#21221e;stroke:#4b4c44;stroke-width:1}.warn{fill:#211d17;stroke:#826741;stroke-width:1.2}
     </style>
   </defs>
-  <rect width="1360" height="1020" fill="#10161d"/>
-  <text x="44" y="52" class="title">TUKI · Control wiring</text>
-  <text x="46" y="82" class="small muted">UART 115200 · 8N1 · TTL 3.3 V  |  Five independent TPM0 signals  |  Servo power kept off-board</text>
+  <rect width="1200" height="840" fill="#131411"/>
+  <text x="48" y="52" class="title">TUKI · Electrical architecture</text>
+  <text x="49" y="78" class="small muted">Communication, five PWM outputs, and a separate servo power rail</text>
+  <text x="48" y="120" class="kicker">SYSTEM OVERVIEW</text>
+
+  <rect x="48" y="140" width="310" height="148" rx="10" class="card esp"/>
+  <text x="72" y="174" class="kicker">COMMUNICATIONS</text>
+  <text x="72" y="207" class="label">ESP32 Dev · classic</text>
+  <text x="72" y="238" class="small muted">Receives commands and bridges UART</text>
+  <text x="72" y="266" class="tiny mono warm">GPIO17 TX / GPIO16 RX · USB power</text>
+
+  <path d="M358 205H417" class="route uart" marker-end="url(#arrow)"/>
+  <path d="M417 225H358" class="route uart" marker-end="url(#arrow)"/>
+  <text x="372" y="178" class="tiny mono warm">UART · 115200 · 8N1</text>
+
+  <rect x="426" y="140" width="348" height="148" rx="10" class="card controller"/>
+  <text x="450" y="174" class="kicker">CONTROL</text>
+  <text x="450" y="207" class="label">NXP FRDM-KL25Z</text>
+  <text x="450" y="238" class="small muted">Validates commands and generates PWM</text>
+  <text x="450" y="266" class="tiny mono warm">MKL25Z · 3.3 V logic · USB / OpenSDA</text>
+
+  <path d="M774 214H840" class="route pwm" marker-end="url(#arrow)"/>
+  <text x="782" y="193" class="tiny mono warm">5 × PWM</text>
+
+  <rect x="850" y="140" width="302" height="148" rx="10" class="card actuator"/>
+  <text x="874" y="174" class="kicker">ACTUATORS</text>
+  <text x="874" y="207" class="label">5 × SG90</text>
+  <text x="874" y="238" class="small muted">One output for each finger</text>
+  <text x="874" y="266" class="tiny mono warm">Thumb · Index · Middle · Ring · Pinky</text>
+
+  <path d="M1001 318V288" class="route rail" marker-end="url(#arrow)"/>
+  <rect x="850" y="318" width="302" height="66" rx="9" class="card power"/>
+  <text x="874" y="345" class="kicker">SERVO POWER</text>
+  <text x="874" y="370" class="small mono">External regulated +5 V → SG90 V+</text>
+  <path d="M203 288V407M600 288V407M1001 384V407M203 407H1001" class="route ground"/>
+  <rect x="333" y="393" width="538" height="30" rx="15" class="tag"/>
+  <text x="602" y="413" text-anchor="middle" class="tiny mono">COMMON GND · ESP32 + KL25Z + SUPPLY + SG90 RETURNS</text>
+
+  <text x="48" y="466" class="kicker">PIN-LEVEL ROUTES</text>
+  <rect x="48" y="485" width="420" height="234" rx="10" class="card"/>
+  <text x="72" y="519" class="label">UART · crossed TX / RX</text>
+  <text x="72" y="548" class="tiny muted">3.3 V TTL · 115200 baud · 8N1</text>
+  <line x1="72" y1="563" x2="444" y2="563" class="rule"/>
+  <text x="72" y="591" class="tiny mono">ESP32 GPIO17 TX</text><path d="M224 586H270" class="route uart" marker-end="url(#arrow)"/><text x="284" y="591" class="tiny mono">KL25Z PTE1 RX · J2-20</text>
+  <text x="72" y="628" class="tiny mono">KL25Z PTE0 TX · J2-18</text><path d="M258 623H304" class="route uart" marker-end="url(#arrow)"/><text x="318" y="628" class="tiny mono">ESP32 GPIO16 RX</text>
+  <text x="72" y="681" class="tiny muted">Join GND. Never apply 5 V UART logic.</text>
+
+  <rect x="488" y="485" width="664" height="234" rx="10" class="card"/>
+  <text x="512" y="519" class="label">Five independent PWM signals</text>
+  <text x="512" y="548" class="tiny muted">50 Hz nominal · 20 ms period · outputs start disabled</text>
+  <line x1="512" y1="563" x2="1128" y2="563" class="rule"/>
   <g class="tiny mono">
-    <path d="M908 32H938" class="wireBlue"/><text x="945" y="37" class="tiny">UART TX · blue</text>
-    <path d="M1088 32H1118" class="wireGreen"/><text x="1125" y="37" class="tiny">UART RX · green</text>
-    <path d="M908 59H938" class="wirePwm"/><text x="945" y="64" class="tiny">PWM · lavender</text>
-    <path d="M1088 59H1118" class="wireRed"/><text x="1125" y="64" class="tiny">+5 V · red</text>
-    <path d="M908 86H938" class="wireGnd"/><text x="945" y="91" class="tiny">Shared GND · gray</text>
+    <text x="512" y="591">0 · THUMB</text><text x="645" y="591">PTC1 / TPM0_CH0 / J10-12</text><path d="M918 586H959" class="route pwm" marker-end="url(#arrow)"/><text x="975" y="591">SG90 SIG</text>
+    <text x="512" y="618">1 · INDEX</text><text x="645" y="618">PTC2 / TPM0_CH1 / J10-10</text><path d="M918 613H959" class="route pwm" marker-end="url(#arrow)"/><text x="975" y="618">SG90 SIG</text>
+    <text x="512" y="645">2 · MIDDLE</text><text x="645" y="645">PTC3 / TPM0_CH2 / J1-5</text><path d="M918 640H959" class="route pwm" marker-end="url(#arrow)"/><text x="975" y="645">SG90 SIG</text>
+    <text x="512" y="672">3 · RING</text><text x="645" y="672">PTC4 / TPM0_CH3 / J1-7</text><path d="M918 667H959" class="route pwm" marker-end="url(#arrow)"/><text x="975" y="672">SG90 SIG</text>
+    <text x="512" y="699">4 · PINKY</text><text x="645" y="699">PTE31 / TPM0_CH4 / J2-13</text><path d="M918 694H959" class="route pwm" marker-end="url(#arrow)"/><text x="975" y="699">SG90 SIG</text>
   </g>
 
-  <!-- Board blocks -->
-  <rect x="44" y="128" width="310" height="278" rx="16" class="board"/>
-  <text x="68" y="166" class="label">ESP32 Dev · classic</text>
-  <text x="68" y="190" class="small muted">USB powers the ESP32 board</text>
-  <rect x="68" y="214" width="262" height="72" rx="10" class="chip"/>
-  <text x="86" y="242" class="small mono">UART2 · 115200 8N1</text>
-  <text x="86" y="266" class="tiny muted">GPIO17 = TX   ·   GPIO16 = RX</text>
-  <rect x="68" y="307" width="126" height="48" rx="8" class="header"/>
-  <text x="82" y="337" class="small">USB power</text>
-  <rect x="204" y="307" width="126" height="48" rx="8" class="header"/>
-  <text x="221" y="337" class="small">GND pin</text>
-  <text x="68" y="383" class="tiny muted">Local bridge only; no public web-to-device link.</text>
-
-  <rect x="422" y="128" width="430" height="430" rx="16" class="board"/>
-  <text x="448" y="166" class="label">NXP FRDM-KL25Z · MKL25Z128</text>
-  <text x="448" y="190" class="small muted">OpenSDA micro-USB powers/programs the board</text>
-  <rect x="448" y="211" width="378" height="70" rx="10" class="chip"/>
-  <text x="466" y="239" class="small mono">UART1 · PTE0 TX / PTE1 RX</text>
-  <text x="466" y="263" class="tiny muted">PTE0 J2-18   ·   PTE1 J2-20   ·   ALT3</text>
-  <text x="448" y="314" class="small mono">TPM0 · 50 Hz · 20 ms period</text>
-  <text x="448" y="339" class="tiny muted">PWM signals are 3.3 V logic; channels start disabled.</text>
-  <line x1="448" y1="356" x2="826" y2="356" class="rule"/>
-  <text x="448" y="384" class="tiny mono">0  THUMB   PTC1 · TPM0_CH0 · J10-12</text>
-  <text x="448" y="414" class="tiny mono">1  INDEX   PTC2 · TPM0_CH1 · J10-10</text>
-  <text x="448" y="444" class="tiny mono">2  MIDDLE  PTC3 · TPM0_CH2 · J1-5</text>
-  <text x="448" y="474" class="tiny mono">3  RING    PTC4 · TPM0_CH3 · J1-7</text>
-  <text x="448" y="504" class="tiny mono">4  PINKY   PTE31 · TPM0_CH4 · J2-13</text>
-  <rect x="448" y="520" width="378" height="25" rx="6" fill="#39251f"/>
-  <text x="459" y="538" class="tiny" fill="#fecaca">PTC8 = TPM0_CH6; do not wire it as CH4.</text>
-
-  <!-- UART crossed wires -->
-  <path d="M354 225H382V244H422" class="wireBlue"/>
-  <text x="359" y="215" class="tiny mono" fill="#90cdf4">GPIO17 TX → PTE1 RX</text>
-  <path d="M422 274H390V292H354" class="wireGreen"/>
-  <text x="359" y="317" class="tiny mono" fill="#9ae6b4">PTE0 TX → GPIO16 RX</text>
-
-  <!-- Servos -->
-  <text x="924" y="125" class="label">Five SG90 · one per finger</text>
-  <text x="924" y="149" class="tiny muted">Signal only from KL25Z; +5 V from external supply</text>
-  <g>
-    <rect x="1004" y="174" width="290" height="55" rx="10" class="servo"/><circle cx="1030" cy="201" r="10" fill="#c4a7e7"/><text x="1051" y="197" class="small">Servo 0 · THUMB</text><text x="1051" y="216" class="tiny mono muted">SIG / +5 V / GND</text>
-    <rect x="1004" y="244" width="290" height="55" rx="10" class="servo"/><circle cx="1030" cy="271" r="10" fill="#c4a7e7"/><text x="1051" y="267" class="small">Servo 1 · INDEX</text><text x="1051" y="286" class="tiny mono muted">SIG / +5 V / GND</text>
-    <rect x="1004" y="314" width="290" height="55" rx="10" class="servo"/><circle cx="1030" cy="341" r="10" fill="#c4a7e7"/><text x="1051" y="337" class="small">Servo 2 · MIDDLE</text><text x="1051" y="356" class="tiny mono muted">SIG / +5 V / GND</text>
-    <rect x="1004" y="384" width="290" height="55" rx="10" class="servo"/><circle cx="1030" cy="411" r="10" fill="#c4a7e7"/><text x="1051" y="407" class="small">Servo 3 · RING</text><text x="1051" y="426" class="tiny mono muted">SIG / +5 V / GND</text>
-    <rect x="1004" y="454" width="290" height="55" rx="10" class="servo"/><circle cx="1030" cy="481" r="10" fill="#c4a7e7"/><text x="1051" y="477" class="small">Servo 4 · PINKY</text><text x="1051" y="496" class="tiny mono muted">SIG / +5 V / GND</text>
-  </g>
-  <!-- PWM lines, each tagged with its source channel -->
-  <path d="M852 384H956V201H1004" class="wirePwm"/><path d="M852 414H970V271H1004" class="wirePwm"/><path d="M852 444H984V341H1004" class="wirePwm"/><path d="M852 474H994V411H1004" class="wirePwm"/><path d="M852 504H1004V481" class="wirePwm"/>
-
-  <!-- Power distribution -->
-  <rect x="922" y="548" width="372" height="128" rx="14" class="card"/>
-  <text x="946" y="580" class="label">External regulated supply</text>
-  <text x="946" y="606" class="small mono" fill="#fc8181">+5 V → SG90 red V+ leads</text>
-  <text x="946" y="631" class="small mono muted">GND → servo grounds + board GND</text>
-  <text x="946" y="655" class="tiny muted">Size current capacity for the connected servos; measure it.</text>
-  <path d="M1108 548V520M1118 520V229M1118 229H1004M1118 299H1004M1118 369H1004M1118 439H1004M1118 509H1004" class="wireRed"/>
-  <text x="1132" y="539" class="tiny" fill="#feb2b2">+5 V rail</text>
-
-  <!-- Shared grounds and USB sources -->
-  <rect x="44" y="444" width="310" height="232" rx="16" class="card"/>
-  <text x="68" y="480" class="label">Power and common reference</text>
-  <text x="68" y="513" class="small">ESP32 ← its USB input</text>
-  <text x="68" y="542" class="small">KL25Z ← OpenSDA USB</text>
-  <text x="68" y="579" class="small mono">Tie all GND together</text>
-  <text x="68" y="608" class="tiny muted">Servo supply positive stays separate.</text>
-  <text x="68" y="636" class="tiny muted">Check board-specific USB/VIN instructions.</text>
-  <path d="M204 355V420H126V444" class="wireGnd"/>
-  <path d="M620 558V620H354" class="wireGnd"/>
-  <path d="M922 640H882V690H354" class="wireGnd"/>
-  <path d="M1294 201H1320V690H882" class="wireGnd"/>
-  <path d="M1294 271H1310V690" class="wireGnd"/><path d="M1294 341H1300V690" class="wireGnd"/><path d="M1294 411H1290V690" class="wireGnd"/><path d="M1294 481H1280V690" class="wireGnd"/>
-
-  <!-- Safety notes -->
-  <rect x="44" y="722" width="1272" height="110" rx="14" class="warn"/>
-  <text x="68" y="758" class="label" fill="#fbd38d">Do not power servos from the development boards</text>
-  <text x="68" y="786" class="small">Never connect servo +5 V to board 3V3/VIN/USB. Do not inject the external rail into either USB supply.</text>
-  <text x="68" y="812" class="small">All UART/PWM logic is 3.3 V. Verify servo wire polarity and common ground before applying power.</text>
-
-  <rect x="44" y="854" width="1272" height="126" rx="14" class="safe"/>
-  <text x="68" y="889" class="label" fill="#9ae6b4">First physical check: boards only, then one servo</text>
-  <text x="68" y="917" class="small">1 · Leave all servo channels disabled. Verify crossed UART, common GND, PING/PONG and invalid-command rejection with no servos attached.</text>
-  <text x="68" y="943" class="small">2 · Power off. Attach only servo 0 signal to J10-12; servo +5 V to the external supply; join grounds. Keep tendon slack.</text>
-  <text x="68" y="967" class="small">3 · Do not ARM until the single channel is deliberately enabled and its safe range is physically checked. STOP holds PWM; DISARM sets PWM low.</text>
+  <rect x="48" y="742" width="1104" height="60" rx="8" class="warn"/>
+  <text x="70" y="768" class="small warm">Power safely</text>
+  <text x="212" y="768" class="tiny">Power each board through its own USB input. Use the external regulated 5 V rail only for SG90 V+.</text>
+  <text x="212" y="789" class="tiny muted">Do not feed servo power from board 3V3, VIN, GPIO, or USB. Verify the actual board and servo leads before wiring.</text>
 </svg>
