@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { ArchitectureDiagram } from "@/components/architecture-diagram";
 import { ElectricalArchitecture } from "@/components/electrical-architecture";
@@ -18,10 +19,27 @@ export default function Technology() {
   return <div className="technology-page">
     <section className="tech-hero">
       <div className="hero-topline"><span>TECHNOLOGY / PROJECT NOTES</span><span>03 / 03 — THE SYSTEM</span></div>
-      <p className="eyebrow"><i /> AN ARCHITECTURE IN PROGRESS</p>
-      <h1>From intent<br />to <em>motion.</em></h1>
-      <p className="body-large">A five-finger robotic hand concept, paired with an interactive browser simulation.</p>
-      <div className="tech-hero-bottom"><span>PROJECT STATUS · WEB SIMULATION</span><span>NO DEVICE CONNECTION</span></div>
+      <div className="tech-hero-main">
+        <div className="tech-hero-copy">
+          <p className="eyebrow"><i /> AN ARCHITECTURE IN PROGRESS</p>
+          <h1>From intent<br />to <em>motion.</em></h1>
+          <p className="body-large">A five-finger robotic hand concept, paired with an interactive browser simulation.</p>
+          <p className="tech-hero-model-meta">V2N HAND / V4 R1 ASSEMBLY · DIGITAL TWIN</p>
+        </div>
+        <figure className="tech-hero-visual">
+          <span className="tech-hero-visual-glow" aria-hidden="true" />
+          <Image
+            className="tech-hero-image"
+            src="/images/tuki-v2n-v4-r1-technology-hero.webp"
+            alt="TUKI right robotic hand and V4 R1 forearm assembly, shown as a browser digital twin"
+            width={194}
+            height={461}
+            priority
+            sizes="250px"
+          />
+        </figure>
+      </div>
+      <div className="tech-hero-bottom"><span>BROWSER SIMULATION / IMPLEMENTED</span><span>PHYSICAL FULL-HAND OPERATION / NOT VALIDATED</span></div>
     </section>
 
     <section className="tech-flow">
