@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — scope and repository hygiene
+
+- Removed a Technology-page statement about discarded pressure/tactile hardware plans; the page now describes movement and actuation limits without presenting those sensors as part of TUKI.
+- Clarified that the active camera pipeline uses per-finger digital calibration and One Euro filtering for simulation. No camera or signal-processing functionality was removed.
+- Updated the physical-status wording to describe absent measurement/feedback without implying a sensor integration plan.
+- Patched compatible `cross-spawn` and `minimatch` lockfile resolutions after npm audit reported Windows command-injection advisories and a minimatch cache-key issue.
+- Added ignore rules for local release-input archives and temporary Technology captures; no CAD, STL, GLB, firmware, or historical source was deleted.
+
 ## Unreleased - technical closure review (2026-11-29)
 
 - Reconciled the current project description with the active V2N + V4 R1 web assembly, browser-only Camera Tracking, experimental firmware, and owner-reported single-index physical results. Preserved unresolved return behavior and incomplete full-hand/servo validation as limitations.

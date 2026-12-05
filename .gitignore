@@ -13,3 +13,17 @@ __pycache__/
 /.local-private/
 /hand.glb
 /AGENTS.md
+# Local release inputs, worktree metadata, and temporary hero-debug captures
+/.codex-attribution-worktree/
+/TUKI-main-before-copilot-attribution-*.bundle
+/TUKI_R1_ENSAMBLE_VISUAL_COMPLETO.zip
+/TUKI_STL_ELECTRONICA_SG90_Y_GUIA.zip
+/TUKI_V4_FINAL_A1_MINI.zip
+/TUKI_ENSAMBLE_REFERENCIA_V2N_V4_PROTOTIPO*.glb
+/CINCO_SG90_PLACA_V4_M3_VISTA_REFERENCIA.glb
+/SG90_COMPLETO_REFERENCIA_1u.stl
+/technology-canvas-test-*.png
+/technology-hero-before*.png
+/web/public/.gitkeep
+/web/public/images/tuki-web-visual-*.png
+/web/public/models/tuki-web-visual.glb

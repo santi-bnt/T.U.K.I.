@@ -2,13 +2,15 @@
 
 **Tendon-Driven Universal Kinetic Interface** es un proyecto de ingeniería de una mano robótica derecha accionada por tendones. El repositorio reúne un gemelo digital interactivo, trabajo CAD/impresión y firmware experimental para ESP32 y NXP FRDM-KL25Z.
 
+**Demostración:** [sitio TUKI](https://tuki-arm.vercel.app/) · [Studio](https://tuki-arm.vercel.app/studio) · [Technology](https://tuki-arm.vercel.app/technology)
+
 > La simulación web está implementada. El prototipo físico solo se ha probado parcialmente: la flexión y el retorno de un dedo no equivalen a una mano completa validada. No se ha demostrado la actuación automática de cinco SG90.
 
 ## Estado del proyecto
 
 - **Web:** Home, Studio y Technology utilizan el ensamblaje visual V2N + V4 R1. Studio ofrece cinco controles normalizados, gestos, números, Simon Says, piedra/papel/tijera, grabación/reproducción, voz del navegador y Camera Tracking como entradas de simulación.
 - **Exploración técnica:** Technology contiene un diagrama eléctrico interactivo, tabla de pines, flujo explicativo de firmware y estado de proyecto. Studio incluye Signal Lab para probar el mismo `HandPoseProcessor` con patrones sintéticos y parámetros ajustables; ninguna de estas vistas transmite comandos físicos.
-- **Cámara:** MediaPipe estima la flexión de cinco dedos en el navegador. Los fotogramas no se envían a TUKI. La función requiere HTTPS/localhost y permiso explícito; el funcionamiento con cámaras físicas no se declara validado en este cierre.
+- **Cámara y filtrado:** MediaPipe estima la flexión de cinco dedos en el navegador. La calibración digital por dedo y el filtro One Euro con zona muerta y límite de velocidad procesan esa entrada para la simulación; Signal Lab permite inspeccionar el mismo procesador con señales simuladas. Los fotogramas no se envían a TUKI. La función requiere HTTPS/localhost y permiso explícito; el funcionamiento con cámaras físicas no se declara validado en este cierre.
 - **Firmware:** existen el parser común de UART, el puente ESP32/PlatformIO y las fuentes de aplicación KL25Z para integrarse en un proyecto MCUXpresso SDK. Los cinco canales arrancan deshabilitados; no hay calibración mecánica incorporada. Ver [`firmware/README.md`](firmware/README.md).
 - **Prototipo físico:** el propietario reporta un índice impreso y ensamblado que flexionó aproximadamente 125° al tirar del hilo de pesca, pero no retornó por sí mismo. El circuito cerrado experimental aumentó atascos. No se validó una mano completa ni actuación automática mediante SG90. Detalle: [`docs/PHYSICAL_PROTOTYPE_FINAL_STATUS.md`](docs/PHYSICAL_PROTOTYPE_FINAL_STATUS.md).
 - **Límites:** no hay PID, medición de posición, control de fuerza ni comunicación entre la web y el firmware. `TUKI-MOCK` es simulación en memoria. El GLB del sitio es visual y no prueba encajes físicos.

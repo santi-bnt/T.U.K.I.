@@ -158,7 +158,7 @@
 .component-list{margin-top:24px}
 .component-row{min-height:96px}
 .boundaries{padding-top:72px;padding-bottom:80px}
-.boundary-grid{gap:22px;margin:32px 0 28px}
+.boundary-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:32px 0 28px}
 .project-status{padding-top:60px;padding-bottom:64px}
 .project-status-grid{margin-top:26px}
 .project-status-grid article{min-height:175px}
@@ -199,6 +199,7 @@
   .tech-hero-image{height:min(100%,380px)}
 }
 @media(max-width:760px){
+  .boundary-grid{grid-template-columns:1fr}
   .technology-page .tech-hero-bottom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;font-size:7px;letter-spacing:.04em}
   .technical-section-head{grid-template-columns:1fr;gap:12px;margin-bottom:20px}
   .technical-section-head h2{font-size:36px}

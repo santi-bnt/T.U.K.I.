@@ -48,7 +48,7 @@ El prototipo de circuito cerrado descrito por el propietario aumentó los atasco
 
 El firmware inicia con los cinco canales deshabilitados. Esto es intencional: no se conocen límites mecánicos calibrados. El código de PWM, interpolación, estados de seguridad y watchdog es experimental y no se ha compilado/cargado en placas durante este cierre. Su existencia no resuelve el retorno de un dedo ni confirma compatibilidad con el mecanismo.
 
-El control web, Camera Tracking y `TUKI-MOCK` no son control físico. No hay PID de posición, sensor articular, sensor de fuerza ni comunicación web a ESP32.
+El control web, Camera Tracking y `TUKI-MOCK` no son control físico. No hay PID de posición, medición articular externa, realimentación de fuerza ni comunicación web a ESP32.
 
 ## Riesgos si se reanuda el trabajo
 

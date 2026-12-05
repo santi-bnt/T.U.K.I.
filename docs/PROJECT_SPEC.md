@@ -27,7 +27,7 @@ The preceding V2N release provenance paragraph is historical. Current asset prov
 
 ## Planned or not validated
 
-Camera capture and MediaPipe inference have not been validated with a physical webcam or phone in this environment. Camera flexion remains an approximate joint-angle heuristic. The open/closed calibration only rescales this estimate for the visual simulation. Semantic gesture classification from camera, physical servo actuation, calibrated tendon mapping, and website-to-hardware communication are not implemented; the MOCK adapter is not a UART implementation. Tactile sensing, validated grasping, and physical movement limits are also unverified. Voice recognition depends on browser support, microphone permission, and browser speech services; production use requires HTTPS. Physical firmware is not part of this website release.
+Camera capture and MediaPipe inference have not been validated with a physical webcam or phone in this environment. Camera flexion remains an approximate joint-angle heuristic. The open/closed calibration only rescales this estimate for the visual simulation. Semantic gesture classification from camera, physical servo actuation, calibrated tendon mapping, and website-to-hardware communication are not implemented; the MOCK adapter is not a UART implementation. Validated grasping and physical movement limits are also unverified. Voice recognition depends on browser support, microphone permission, and browser speech services; production use requires HTTPS. Physical firmware is not part of this website release.
 
 ## Physical design boundaries
 
