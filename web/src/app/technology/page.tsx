@@ -30,12 +30,12 @@ export default function Technology() {
           <span className="tech-hero-visual-glow" aria-hidden="true" />
           <Image
             className="tech-hero-image"
-            src="/images/tuki-v2n-v4-r1-technology-hero.webp"
+            src="/images/tuki-v2n-v4-r1-technology-hero-3q.webp"
             alt="TUKI right robotic hand and V4 R1 forearm assembly, shown as a browser digital twin"
-            width={194}
-            height={461}
+            width={299}
+            height={735}
             priority
-            sizes="250px"
+            sizes="(max-width: 480px) 150px, (max-width: 880px) 180px, 240px"
           />
         </figure>
       </div>
